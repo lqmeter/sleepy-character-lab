@@ -323,7 +323,7 @@ interface AssetEntry {
 | POST | `/reference/generate` | `{ prompt }` → Codex 生成参考图 |
 | POST | `/reference/import` | `{ path }` → 本地图片入库 |
 | POST | `/generate` | `{ prompt, referenceImageIds }` → 角色卡 |
-| POST | `/render` | `{ prompt, referenceImageId? }` → 角色图（参考图可选） |
+| POST | `/render` | `{ prompt, referenceImageId?, assetRefs? }` → 角色图（身份参考和选中的素材图都会作为 `-i` 附件） |
 | GET | `/prompts.js` | 浏览器动态导入 |
 | GET | `/health` | 运行状态 |
 

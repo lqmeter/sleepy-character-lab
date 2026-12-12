@@ -6,7 +6,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef } = React
 
     const NS = 'characterLab'
-    const CLIENT_VERSION = '2.9.3'
+    const CLIENT_VERSION = '2.9.4'
     const PANEL_ID = 'character-lab'
     const API = '/plugin/sleepy-character-lab/api'
     const MAX_REFERENCE_IMAGES = 6
@@ -2204,8 +2204,12 @@ window.__ModuleLoader__.load({
           shoe: selectedEntry('shoe'),
           pose: selectedEntry('pose'),
         }
+        const assetRefs = ['hair', 'outfit', 'shoe', 'pose']
+          .filter((type) => selected[type])
+          .map((type) => ({ type, id: selected[type] }))
         const prompt = prompts.buildRenderPrompt({
           hasReference: Boolean(referenceId),
+          hasAssetReferences: assetRefs.length > 0,
           character: selectedCharacter?.profile || null,
           assets,
           notes: notes.trim(),
@@ -2219,7 +2223,7 @@ window.__ModuleLoader__.load({
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'content-type': 'application/json', accept: 'image/png, image/jpeg, image/webp, application/json' },
-            body: JSON.stringify({ prompt, referenceImageId: referenceId || '' }),
+            body: JSON.stringify({ prompt, referenceImageId: referenceId || '', assetRefs }),
             signal: controller.signal,
           })
           if (!response.ok) throw new Error(await readApiError(response, '角色图生成失败'))
@@ -2453,7 +2457,7 @@ window.__ModuleLoader__.load({
                       }, label, selectedEntry(key) && h(Icon, { name: 'check', size: 14 }))),
                     ),
                     renderAssetStrip(assetTab),
-                    h('p', { className: 'scl-hint' }, '每类可选一项。服装自带鞋履，另选鞋履可替换套装鞋。'),
+                    h('p', { className: 'scl-hint' }, '每类可选一项；选中的素材图会和角色卡一起作为参考图发送。服装自带鞋履，另选鞋履可替换套装鞋。'),
                   ),
             ),
             h('section', { className: 'scl-panel' },

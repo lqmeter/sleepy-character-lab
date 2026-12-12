@@ -402,15 +402,20 @@ export function buildProfileCompletePrompt(profile = {}, referencePrompt = '', o
 // 角色图：角色参考 + 素材组合 + 其他信息
 // ---------------------------------------------------------------------------
 
-export function buildRenderPrompt({ hasReference = false, character = null, assets = {}, notes = '' } = {}) {
+export function buildRenderPrompt({ hasReference = false, hasAssetReferences = false, character = null, assets = {}, notes = '' } = {}) {
   const lines = [
     '生成一张新的角色图，不是角色卡。不要卡面排版、九宫格、多视图、文字标签、身高尺或边框。',
     '3:4 竖版，目标 4K；单人，全身或七分身，主体清晰。',
-    hasReference
-      ? '附件是角色身份参考（角色卡或用户上传的图）：保持同一张脸、同一骨相、同一肤色、同一身高和体型；可以沿用参考图的基础发型。不要复制参考图的排版、文字、背景、服装或多视图。'
-      : '没有身份参考：根据下面的素材和文字，生成一位原创成年角色；自行统一脸、发型、肤色、身高和体型。',
-    '所有角色均为成年人；服装完整、非暴露、非性化；不要内衣、泳装、裸露或性化姿势。',
   ]
+  if (hasReference) {
+    lines.push('附件第一张是角色身份参考（角色卡或用户上传的图）：保持同一张脸、同一骨相、同一肤色、同一身高和体型；可以沿用参考图的基础发型。不要复制参考图的排版、文字、背景、服装或多视图。')
+    if (hasAssetReferences) lines.push('附件后面的图是本次选中的素材参考（发型 / 服装 / 鞋履 / 姿势）：只提取对应素材的轮廓、结构、颜色、材质和设计细节，用来忠实还原素材；不要复制素材图里的人台、人物、脸、背景、文字、姿势或排版，也不要把素材图当成第二个角色。身份和脸始终以第一张身份参考为准。')
+  } else if (hasAssetReferences) {
+    lines.push('没有角色身份参考；附件是本次选中的素材参考（发型 / 服装 / 鞋履 / 姿势）：只提取对应素材的轮廓、结构、颜色、材质和设计细节，用来忠实还原素材；不要复制素材图里的人台、人物、脸、背景、文字、姿势或排版，也不要把素材图当成角色身份。角色的脸、肤色、身高和体型按下面的文字资料统一。')
+  } else {
+    lines.push('没有身份参考：根据下面的素材和文字，生成一位原创成年角色；自行统一脸、发型、肤色、身高和体型。')
+  }
+  lines.push('所有角色均为成年人；服装完整、非暴露、非性化；不要内衣、泳装、裸露或性化姿势。')
   if (character) {
     const profile = [character.name, character.age, character.region, character.height, character.occupation, character.personality]
       .map((value) => text(value))
@@ -430,17 +435,32 @@ export function buildRenderPrompt({ hasReference = false, character = null, asse
   return lines.join('\n')
 }
 
-export function buildRenderCodexInstruction(prompt) {
-  return [
+export function buildRenderCodexInstruction(prompt, options = {}) {
+  const hasReference = Boolean(options?.hasReference)
+  const assetTypes = Array.isArray(options?.assetTypes)
+    ? options.assetTypes.filter((type) => ['hair', 'outfit', 'shoe', 'pose'].includes(type))
+    : []
+  const lines = [
     'You are an image generation worker.',
     'Use the image generation tool exactly once to produce one image.',
     'Do not use shell commands, file editing, browser tools, or any other tool.',
     'Do not ask questions. Do not explain.',
     'After generating the image, reply with only the absolute path of the generated image.',
-    'If a reference image is attached, preserve the same person: face, bone structure, hair base, skin tone, body shape, and proportions. Do not copy its layout, text, background, clothing, or multiple views. If no reference is attached, create an original adult character.',
+  ]
+  if (hasReference) {
+    lines.push('The first attached image is the character identity reference. Preserve the same person: face, bone structure, hair base, skin tone, body shape, and proportions. Do not copy its layout, text, background, clothing, or multiple views.')
+  }
+  if (assetTypes.length) {
+    lines.push('The ' + (hasReference ? 'following' : 'attached') + ' image(s) are selected asset references for: ' + assetTypes.join(', ') + '. Use each asset image only for that asset: silhouette, structure, colors, materials, and design details. Do not copy the mannequin, person, face, background, text, pose, or layout from an asset reference; do not treat any asset reference as a character identity or an additional person.')
+  }
+  if (!hasReference && !assetTypes.length) {
+    lines.push('No reference image is attached. Create an original adult character and unify face, hair, skin tone, height, and body shape from the prompt.')
+  }
+  lines.push(
     'The character must be an adult, fully clothed, and non-sexualized.',
     '',
     'Image prompt:',
     prompt,
-  ].join('\n')
+  )
+  return lines.join('\n')
 }

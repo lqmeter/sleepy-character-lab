@@ -29,13 +29,13 @@ Parse multiple reference images of one character, review the four extracted asse
 
 <img src="docs/images/character-render.jpg" width="320" alt="3:4 character render" />
 
-A 3:4 render composed from a character card, outfit, pose, and scene notes. The demo character is synthetic and generated locally with Codex.
+A 3:4 render composed from a character card, outfit, pose, and scene notes. The character card (or uploaded image) and every selected asset image are attached as references; asset references guide design details without being treated as a second person. The demo character is synthetic and generated locally with Codex.
 
 ## Features
 
 - **Character cards**: manage a character list; two-step creation (reference images → profile + generate); multiple reference images of the same character; Codex profile autofill with region-aware names that avoid existing names; three card templates with hover layout previews.
 - **Asset library**: parse hair, outfit, shoe, and pose from multiple reference images of the same character; the first image is the primary pose reference; generate white-background assets and store them with JSON indexes; outfits include shoes by default, and a selected shoe can replace the outfit's shoes.
-- **Character renders**: start from a character card or an uploaded image, combine hair / outfit / shoe / pose assets with scene notes, and generate a 3:4 single-character image. Recent renders are kept.
+- **Character renders**: start from a character card or an uploaded image, combine hair / outfit / shoe / pose assets with scene notes, and generate a 3:4 single-character image. Selected asset images are attached as image references, not just text. Recent renders are kept.
 - **Local-first**: no telemetry, no author-hosted server. Generated images and metadata stay in your local library; the only network calls are made by your local Codex CLI.
 
 ## Requirements

@@ -654,6 +654,30 @@ async function generateWithCodex(prompt, referenceImageIds) {
   return generateImageBytes(buildCodexImagePrompt(prompt), references)
 }
 
+async function resolveRenderAssetRefs(raw) {
+  if (!Array.isArray(raw)) return []
+  const selected = []
+  const seen = new Set()
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue
+    const type = typeof item.type === 'string' ? item.type : ''
+    const id = typeof item.id === 'string' ? item.id : ''
+    if (!ASSET_TYPE_SET.has(type) || !ID_PATTERN.test(id) || seen.has(type)) continue
+    seen.add(type)
+    const entry = await findAssetEntry(type, id)
+    if (!entry || !entry.image) throw httpError(404, '选中的素材不存在：' + type)
+    const file = resolveInside(assetsRoot(), entry.image)
+    if (!file) throw httpError(404, '选中的素材图片路径不合法：' + type)
+    try {
+      await fs.access(file)
+    } catch {
+      throw httpError(404, '选中的素材图片不存在：' + type)
+    }
+    selected.push({ type, file, mime: mimeFor(file) })
+  }
+  return selected
+}
+
 const PROFILE_LIMITS = {
   name: 80,
   gender: 20,
@@ -1615,12 +1639,17 @@ export function apply(ctx, config) {
               if (!ID_PATTERN.test(referenceImageId)) {
                 return sendJson(res, 400, { error: { code: 'invalid-reference', message: '参考图 ID 不合法' } })
               }
-              reference = await existingImageFile(referenceImageId)
+                reference = await existingImageFile(referenceImageId)
               if (!reference) return sendJson(res, 404, { error: { code: 'reference-not-found', message: '参考图不存在，请重新上传' } })
             }
+            const assetRefs = await resolveRenderAssetRefs(body.assetRefs)
+            const references = reference ? [reference, ...assetRefs] : assetRefs
             rendering = true
             try {
-              const image = await generateImageBytes(buildRenderCodexInstruction(prompt), reference)
+              const image = await generateImageBytes(buildRenderCodexInstruction(prompt, {
+                hasReference: Boolean(reference),
+                assetTypes: assetRefs.map((item) => item.type),
+              }), references)
               res.writeHead(200, {
                 'content-type': image.mime,
                 'cache-control': 'no-store',
