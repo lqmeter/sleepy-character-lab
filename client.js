@@ -57,1165 +57,690 @@ window.__ModuleLoader__.load({
     }
 
     const CSS = String.raw`
+      /* Theme and sizing stay within the host panel, including when its sidebar resizes. */
       .scl-root {
+        --ink: var(--dsw-alias-label-primary, #202134);
+        --paper: var(--dsw-alias-bg-layer-1, #fff);
+        --canvas: color-mix(in srgb, var(--dsw-alias-bg-base, white) 96%, #6255de);
+        --quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
+        --muted: color-mix(in srgb, var(--ink) 56%, var(--paper));
+        --line: color-mix(in srgb, var(--ink) 12%, var(--paper));
+        --soft: color-mix(in srgb, var(--ink) 5%, var(--paper));
+        --accent: color-mix(in srgb, #695bfa 73%, var(--ink));
+        --tint: color-mix(in srgb, #796bf2 10%, var(--paper));
+        --edge: color-mix(in srgb, #796bf2 48%, var(--paper));
+        --danger: var(--dsw-alias-state-error-primary, #d14353);
+        --shadow: 0 2px 4px #22204d06, 0 6px 20px #22204d03;
+        container: studio / inline-size;
+        height: 100%;
         min-height: 100%;
+        min-width: 0;
+        width: 100%;
         overflow: auto;
-        background: var(--dsw-alias-bg-base, #f7f7f4);
-        color: var(--dsw-alias-label-primary, #26251e);
-      }
-      .scl-shell {
-        max-width: 1240px;
-        margin: 0 auto;
-        padding: 26px clamp(20px, 4.5vw, 56px) 64px;
-      }
-      .scl-topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-      }
-      .scl-brand {
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 10px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-brand b { color: var(--dsw-alias-label-primary, #26251e); }
-      .scl-version {
-        margin-left: 7px;
-        padding: 1px 5px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        font-size: 8px;
-        letter-spacing: .06em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-page-head {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 26px 0 20px;
-        flex-wrap: wrap;
-      }
-      .scl-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 9px;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-kicker::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--dsw-alias-brand-primary, #f54e00);
-      }
-      .scl-page-head h1 {
-        margin: 8px 0 0;
-        font-size: clamp(30px, 3.6vw, 38px);
-        letter-spacing: -.04em;
-        font-weight: 600;
-      }
-      .scl-page-head p {
-        margin: 6px 0 0;
-        font-size: 12.5px;
-        line-height: 1.6;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-workbench {
-        display: grid;
-        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-        gap: 14px;
-        align-items: start;
-      }
-      .scl-col {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-        min-width: 0;
-      }
-      .scl-panel {
-        min-width: 0;
-        padding: 14px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-panel-head {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-      .scl-panel-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
-      .scl-panel-head p {
-        margin: 4px 0 0;
-        font-size: 10.5px;
-        line-height: 1.55;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-panel-head > .scl-actions { justify-content: flex-end; }
-      .scl-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-      .scl-badge {
-        flex: none;
-        padding: 2px 7px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 9px;
-        letter-spacing: .08em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-badge.required {
-        border-color: var(--dsw-alias-brand-primary, #f54e00);
-        color: var(--dsw-alias-brand-primary, #f54e00);
-      }
-      .scl-drop {
-        display: grid;
-        place-items: center;
-        gap: 5px;
-        width: 100%;
-        min-height: 190px;
-        padding: 20px;
-        border: 1px dashed var(--dsw-alias-border-l2, #d8d4c4);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        text-align: center;
-        cursor: pointer;
-      }
-      .scl-drop:hover, .scl-drop.dragging {
-        border-color: var(--dsw-alias-brand-primary, #f54e00);
-        color: var(--dsw-alias-label-secondary, #5a5852);
-      }
-      .scl-drop:disabled { opacity: .55; cursor: not-allowed; }
-      .scl-drop strong { font-size: 13px; font-weight: 600; color: var(--dsw-alias-label-primary, #26251e); }
-      .scl-drop span { font-size: 11px; }
-      .scl-drop .scl-drop-meta {
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 8.5px;
-        letter-spacing: .08em;
-      }
-      .scl-ref {
-        overflow: hidden;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-ref .scl-image-trigger {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 220px;
-      }
-      .scl-ref img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-      .scl-ref-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 8px;
-        border-top: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-hint {
-        margin: 8px 0 0;
-        font-size: 10.5px;
-        line-height: 1.6;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-fields {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .scl-field {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        min-width: 0;
-        font-size: 10px;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-field-wide { grid-column: 1 / -1; }
-      .scl-field input, .scl-field textarea {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 7px 8px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-primary, #26251e);
-        font: inherit;
-        font-size: 12px;
-        outline: none;
-      }
-      .scl-field input { height: 30px; }
-      .scl-field textarea { min-height: 62px; line-height: 1.6; resize: vertical; }
-      .scl-field input:focus, .scl-field textarea:focus {
-        border-color: var(--dsw-alias-border-selected, #807d72);
-      }
-      .scl-field input:disabled, .scl-field textarea:disabled { opacity: .6; }
-      .scl-generate {
-        width: 100%;
-        height: 38px;
-        margin-top: 12px;
-        border: 1px solid var(--dsw-alias-button-primary-fill, #26251e);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-button-primary-fill, #26251e);
-        color: var(--dsw-alias-label-on-color, #fff);
-        font: inherit;
-        font-size: 12.5px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .scl-generate:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-generate.scl-generate-inline {
-        width: auto;
-        height: 28px;
-        margin: 0;
-        padding: 0 12px;
-        border-radius: var(--dsw-radius-sm, 6px);
-        font-size: 11px;
-      }
-      .scl-card-templates-wrap { position: relative; margin: 10px 0; }
-      .scl-card-templates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-      .scl-card-template { padding: 8px; border: 1px solid var(--dsw-alias-border-l1, #e6e5e0); border-radius: var(--dsw-radius-sm, 6px); background: var(--dsw-alias-bg-layer-2, #f4f2e7); color: inherit; font: inherit; text-align: left; cursor: pointer; }
-      .scl-card-template strong { display: block; font-size: 10.5px; font-weight: 600; }
-      .scl-card-template-hint { display: block; margin-top: 3px; font-size: 8.5px; line-height: 1.4; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-card-template-visual { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; margin-bottom: 6px; overflow: hidden; border-radius: 4px; background: var(--dsw-alias-bg-layer-1, #fff); }
-      .scl-card-template-visual svg { display: block; width: 100%; height: auto; }
-      .scl-template-popover { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 10px; pointer-events: none; border: 1px solid var(--dsw-alias-border-l1, #e6e5e0); border-radius: var(--dsw-radius-md, 8px); background: var(--dsw-alias-bg-layer-1, #fff); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); }
-      .scl-template-popover svg { width: 220px; max-width: 55%; height: auto; border-radius: 4px; }
-      .scl-template-popover-info { min-width: 0; }
-      .scl-template-popover-info strong { display: block; font-size: 11px; }
-      .scl-template-popover-info span { display: block; margin-top: 4px; font-size: 9.5px; line-height: 1.4; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-card-template.active { border-color: var(--dsw-alias-brand-primary, #f54e00); box-shadow: inset 0 0 0 1px var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-card-template:disabled { opacity: .55; cursor: not-allowed; }
-      .scl-preview {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 380px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        overflow: hidden;
-      }
-      .scl-preview img { display: block; width: 100%; height: auto; }
-      .scl-preview-empty { padding: 30px; text-align: center; }
-      .scl-preview-empty b {
-        display: block;
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 9px;
-        letter-spacing: .16em;
-        color: var(--dsw-alias-brand-primary, #f54e00);
-      }
-      .scl-preview-empty p {
-        margin: 8px 0 0;
-        font-size: 11px;
-        line-height: 1.6;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-history { margin-top: 14px; }
-      .scl-history-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 8px;
-      }
-      .scl-history-head h2 { margin: 0; font-size: 12px; font-weight: 600; }
-      .scl-history-head span {
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 9px;
-        letter-spacing: .1em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-history-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-        gap: 8px;
-      }
-      .scl-history-item {
-        overflow: hidden;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-history-item.active { border-color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-history-thumb {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        cursor: pointer;
-      }
-      .scl-history-thumb img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-      }
-      .scl-history-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 5px;
-        padding: 5px 6px;
-        font-size: 9px;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-history-meta span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .scl-history-delete {
-        flex: none;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--dsw-alias-state-error-primary, #b23b2b);
-        font: inherit;
-        font-size: 9px;
-        cursor: pointer;
-      }
-      .scl-history-delete:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        height: 28px;
-        padding: 0 10px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-primary, #26251e);
-        font: inherit;
-        font-size: 11px;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .scl-btn:hover { background: var(--dsw-alias-bg-layer-2, #f4f2e7); }
-      .scl-btn:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-icon-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 28px;
-        height: 28px;
-        padding: 0;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-secondary, #5a5852);
-        cursor: pointer;
-      }
-      .scl-icon-btn:hover { background: var(--dsw-alias-bg-layer-2, #f4f2e7); }
-      .scl-icon-btn:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-image-trigger {
-        display: block;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        cursor: zoom-in;
-      }
-      .scl-image-trigger:focus-visible { outline-offset: -3px; }
-      .scl-image-dialog {
-        box-sizing: border-box;
-        width: max-content;
-        max-width: calc(100vw - 24px);
-        max-height: calc(100dvh - 24px);
-        padding: 10px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-primary, #26251e);
-      }
-      .scl-image-dialog::backdrop { background: rgba(20, 19, 16, .82); }
-      .scl-image-dialog img {
-        display: block;
-        max-width: 100%;
-        max-height: calc(100dvh - 88px);
-        margin: 0 auto;
-        object-fit: contain;
-      }
-      .scl-image-dialog-bar {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-bottom: 8px;
-      }
-      .scl-image-dialog-bar span { font-size: 11px; }
-      .scl-empty {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        padding: 30px;
-        border: 1px dashed var(--dsw-alias-border-l2, #d8d4c4);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-empty h2 { margin: 0; font-size: 18px; }
-      .scl-empty p { margin: 6px 0 0; font-size: 12px; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-toast {
-        position: fixed;
-        left: 50%;
-        bottom: 24px;
-        z-index: 80;
-        transform: translateX(-50%);
-        max-width: min(520px, calc(100vw - 32px));
-        padding: 9px 13px;
-        border: 1px solid var(--dsw-alias-border-l2, #d8d4c4);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-toast-bg, #26251e);
-        color: var(--dsw-alias-toast-label, #fff);
-        box-shadow: 0 10px 30px rgba(0,0,0,.2);
-        font-size: 12px;
-        line-height: 1.5;
-      }
-      .scl-tabs {
-        display: inline-flex;
-        gap: 3px;
-        padding: 3px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-tab {
-        height: 27px;
-        padding: 0 13px;
-        border: 0;
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: transparent;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        font-size: 11px;
-        cursor: pointer;
-      }
-      .scl-tab.active {
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-primary, #26251e);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, .07);
-      }
-      .scl-subtabs {
-        display: flex;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-      .scl-subtab {
-        height: 28px;
-        padding: 0 13px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        font-size: 11px;
-        cursor: pointer;
-      }
-      .scl-subtab.active {
-        border-color: var(--dsw-alias-button-primary-fill, #26251e);
-        background: var(--dsw-alias-button-primary-fill, #26251e);
-        color: var(--dsw-alias-label-on-color, #fff);
-      }
-      .scl-url-row {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 8px;
-      }
-      .scl-url-input {
-        flex: 1;
-        min-width: 0;
-        height: 30px;
-        padding: 0 8px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-primary, #26251e);
-        font: inherit;
-        font-size: 11px;
-        outline: none;
-      }
-      .scl-url-input:focus { border-color: var(--dsw-alias-border-selected, #807d72); }
-      .scl-check-list {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .scl-check {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 8px 9px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        font-size: 11px;
-        cursor: pointer;
-      }
-      .scl-check.active { border-color: var(--dsw-alias-border-selected, #807d72); }
-      .scl-check input { margin: 2px 0 0; accent-color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-check strong { display: block; font-size: 11.5px; font-weight: 600; }
-      .scl-check small { display: block; margin-top: 2px; font-size: 10px; line-height: 1.45; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-analyze-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-        gap: 10px;
-      }
-      .scl-analyze-card {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        padding: 10px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-analyze-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-      .scl-analyze-head strong { display: block; font-size: 12px; }
-      .scl-status {
-        display: inline-block;
-        margin-top: 3px;
-        padding: 1px 6px;
-        border-radius: 999px;
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 8.5px;
-        letter-spacing: .06em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-status.generating { color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-status.error { color: var(--dsw-alias-state-error-primary, #b23b2b); }
-      .scl-analyze-fields {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .scl-analyze-form .scl-field input,
-      .scl-analyze-form .scl-field textarea { font-size: 11px; }
-      .scl-analyze-form .scl-field textarea { min-height: 58px; }
-      .scl-analyze-form .scl-generate { margin-top: 10px; height: 32px; font-size: 11px; }
-      .scl-analyze-result img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-analyze-result-info { padding: 9px 2px 0; }
-      .scl-analyze-result-info strong { display: block; font-size: 12px; }
-      .scl-analyze-result-info p { margin: 5px 0 0; font-size: 10.5px; line-height: 1.6; color: var(--dsw-alias-label-secondary, #5a5852); }
-      .scl-error {
-        margin: 7px 0 0;
-        font-size: 10px;
-        line-height: 1.5;
-        color: var(--dsw-alias-state-error-primary, #b23b2b);
-      }
-      .scl-asset-toolbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-bottom: 6px;
-      }
-      .scl-chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
-      .scl-chip {
-        height: 26px;
-        padding: 0 11px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-secondary, #5a5852);
-        font: inherit;
-        font-size: 10.5px;
-        cursor: pointer;
-      }
-      .scl-chip.active {
-        border-color: var(--dsw-alias-button-primary-fill, #26251e);
-        background: var(--dsw-alias-button-primary-fill, #26251e);
-        color: var(--dsw-alias-label-on-color, #fff);
-      }
-      .scl-search {
-        width: 250px;
-        max-width: 100%;
-        height: 28px;
-        padding: 0 8px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-primary, #26251e);
-        font: inherit;
-        font-size: 11px;
-        outline: none;
-      }
-      .scl-search:focus { border-color: var(--dsw-alias-border-selected, #807d72); }
-      .scl-asset-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-        gap: 10px;
-        margin-top: 10px;
-      }
-      .scl-asset-card {
-        overflow: hidden;
-        padding: 0;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: inherit;
-        text-align: left;
-        cursor: pointer;
-      }
-      .scl-asset-card:hover { border-color: var(--dsw-alias-border-l2, #d8d4c4); }
-      .scl-asset-cover {
-        aspect-ratio: 3 / 4;
-        overflow: hidden;
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-asset-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .scl-asset-body { padding: 8px 9px 10px; }
-      .scl-asset-title {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        min-width: 0;
-      }
-      .scl-asset-title strong {
-        overflow: hidden;
-        font-size: 12px;
-        font-weight: 600;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .scl-tag {
-        display: inline-block;
-        flex: none;
-        padding: 1px 6px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font-size: 8.5px;
-      }
-      .scl-asset-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-      .scl-asset-dialog {
-        box-sizing: border-box;
-        width: min(1000px, 94vw);
-        max-width: calc(100vw - 24px);
-        max-height: 92vh;
-        padding: 0;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-primary, #26251e);
-        overflow: hidden;
-      }
-      .scl-asset-dialog::backdrop { background: rgba(20, 19, 16, .82); }
-      .scl-detail {
-        display: grid;
-        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-        max-height: 92vh;
-      }
-      .scl-detail-media {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 300px;
-        padding: 10px;
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        overflow: auto;
-      }
-      .scl-detail-media img { display: block; max-width: 100%; max-height: calc(92vh - 20px); object-fit: contain; }
-      .scl-detail-info {
-        max-height: 92vh;
-        padding: 18px;
-        overflow: auto;
-      }
-      .scl-detail-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .scl-detail-head h2 { margin: 6px 0 0; font-size: 24px; letter-spacing: -.02em; }
-      .scl-detail-en {
-        margin: 4px 0 0;
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 10px;
-        letter-spacing: .04em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-detail-desc { margin: 14px 0 0; font-size: 12px; line-height: 1.75; white-space: pre-wrap; }
-      .scl-detail-fields { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
-      .scl-detail-row {
-        display: grid;
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 8px;
-        padding-top: 6px;
-        border-top: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        font-size: 11px;
-      }
-      .scl-detail-row span { color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-detail-row strong { font-weight: 500; line-height: 1.6; }
-      .scl-detail-prompt {
-        margin-top: 14px;
-        padding: 10px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-detail-label {
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 8px;
-        letter-spacing: .12em;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-      }
-      .scl-detail-prompt pre {
-        margin: 6px 0 0;
-        font-family: var(--dsw-font-markdown-code-font-family, ui-monospace, monospace);
-        font-size: 10.5px;
-        line-height: 1.65;
-        white-space: pre-wrap;
+        background: var(--canvas);
+        color: var(--ink);
+        font: 13px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+        -webkit-font-smoothing: antialiased;
         overflow-wrap: anywhere;
       }
-      .scl-list-toolbar {
+      .scl-root *, .scl-root *::before, .scl-root *::after { box-sizing: border-box; }
+      .scl-root :is(button,input,textarea) { font: inherit; color: inherit; }
+      .scl-root button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        transition: background-color .16s, color .16s, box-shadow .16s, border-color .16s, transform .16s;
+      }
+      .scl-root button:disabled { cursor: not-allowed; opacity: .5; }
+      .scl-root button:focus-visible, .scl-root input[type=checkbox]:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .scl-root img { display: block; }
+      .scl-root svg { flex: none; display: block; }
+      .scl-root :is(h1,h2,p) { margin: 0; }
+      .scl-root h2 { font-size: 16px; line-height: 1.5; font-weight: 650; }
+      .scl-shell { max-width: 1440px; margin: auto; padding: 0 clamp(16px, 4cqw, 60px) 48px; }
+      .scl-topbar, .scl-editor-head {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+        align-items: center;
+        gap: 16px;
+      }
+      .scl-topbar {
+        position: relative;
+        height: 72px;
+        background: var(--paper);
+        margin-inline: calc(50% - 50cqw);
+        padding-inline: calc(50cqw - 50%);
+      }
+      .scl-topbar::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        inset-inline: 0;
+        height: 1px;
+        background: var(--line);
+      }
+      .scl-brand, .scl-tabs, .scl-state, .scl-save, .scl-actions, .scl-steps,
+      .scl-editor-title, .scl-view-switch, .scl-chip-row, .scl-selection {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: 8px;
+        min-width: 0;
       }
-      .scl-list-toolbar .scl-hint { margin: 0; }
-      .scl-list-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .scl-char-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 12px;
-      }
-      .scl-char-card {
-        overflow: hidden;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-lg, 12px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-char-cover {
+      .scl-brand { gap: 10px; line-height: 1.2; }
+      .scl-brand strong { display: block; font-size: 18px; font-weight: 750; letter-spacing: -.045em; }
+      .scl-brand small { font-size: 10px; font-weight: 500; letter-spacing: .055em; color: var(--quiet); }
+      .scl-state { justify-self: end; color: var(--quiet); font-size: 12px; gap: 16px; }
+      .scl-version { color: var(--muted); font-size: 11px; padding-right: 16px; border-right: 1px solid var(--line); }
+      .scl-save::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2ab58b; }
+      .scl-save.assets::before { background: var(--accent); }
+      .scl-save.saving::before { background: #dea03f; }
+      .scl-save.error::before { background: var(--danger); }
+      .scl-save.error { color: var(--danger); }
+      .scl-tabs { align-self: stretch; gap: clamp(12px, 2.5cqw, 40px); }
+      .scl-root .scl-tab, .scl-root .scl-step {
+        position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        padding: 0;
-        border: 0;
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        overflow: hidden;
-        cursor: pointer;
+        height: 100%;
+        padding: 0 6px;
+        gap: 8px;
+        color: var(--quiet);
+        font-size: 14px;
+        font-weight: 550;
+        white-space: nowrap;
       }
-      .scl-char-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
-      .scl-char-initial { font-size: 42px; color: var(--dsw-alias-label-tertiary, #807d72); opacity: .5; }
-      .scl-char-body {
+      .scl-tab:is([aria-current],:hover), .scl-step:is([aria-current],:enabled:hover) { color: var(--accent); }
+      .scl-tab[aria-current]::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: auto 0 0;
+        height: 3px;
+        background: currentColor;
+        border-radius: 4px 4px 0 0;
+      }
+      .scl-root .scl-tab:focus-visible { outline-offset: -4px; }
+      .scl-page-head:not(.scl-editor-head), .scl-list-toolbar, .scl-panel-head,
+      .scl-ref-bar, .scl-source-current, .scl-asset-pick-head, .scl-history-head,
+      .scl-analyze-head, .scl-asset-title, .scl-detail-head, .scl-assets-error {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding: 10px 12px;
-      }
-      .scl-char-main {
-        flex: 1;
-        min-width: 0;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-      }
-      .scl-char-main strong {
-        display: block;
-        overflow: hidden;
-        font-size: 14px;
-        font-weight: 600;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .scl-char-main span {
-        display: block;
-        margin-top: 4px;
-        overflow: hidden;
-        font-size: 10px;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .scl-char-delete {
-        flex: none;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--dsw-alias-state-error-primary, #b23b2b);
-        font: inherit;
-        font-size: 9px;
-        cursor: pointer;
-      }
-      .scl-editor-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
         flex-wrap: wrap;
-        padding-bottom: 6px;
       }
-      .scl-editor-title {
-        margin: 10px 0 0;
-        font-size: clamp(24px, 3vw, 34px);
-        letter-spacing: -.03em;
+      .scl-page-head { padding: 30px 0 22px; }
+      .scl-page-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -.025em; line-height: 1.4; }
+      .scl-count, .scl-badge, .scl-tag, .scl-char-format {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 500;
+        background: var(--soft);
+        color: var(--quiet);
+        white-space: nowrap;
       }
-      .scl-editor-meta { margin: 5px 0 0; font-size: 11px; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-editor-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-      .scl-back {
+      .scl-count { font-size: 14px; color: var(--accent); background: var(--tint); margin-left: 10px; vertical-align: middle; }
+      .scl-actions, .scl-selection, .scl-chip-row { flex-wrap: wrap; }
+      .scl-root :is(.scl-btn,.scl-icon-btn,.scl-generate,.scl-mode-tab,.scl-chip) {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        font-size: 11px;
-        cursor: pointer;
-      }
-      .scl-back:hover { color: var(--dsw-alias-label-primary, #26251e); }
-      .scl-steps {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 10px 0 14px;
-      }
-      .scl-step {
-        height: 28px;
-        padding: 0 12px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: 999px;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        font-size: 10.5px;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .scl-step.active {
-        border-color: var(--dsw-alias-button-primary-fill, #26251e);
-        background: var(--dsw-alias-button-primary-fill, #26251e);
-        color: var(--dsw-alias-label-on-color, #fff);
-      }
-      .scl-step:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-step-line { flex: 1; height: 1px; background: var(--dsw-alias-border-l1, #e6e5e0); }
-      .scl-mode-tabs {
-        display: flex;
-        gap: 3px;
-        margin: 10px 0;
-        padding: 3px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-mode-tab {
-        flex: 1;
-        height: 26px;
-        padding: 0 8px;
-        border: 0;
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: transparent;
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font: inherit;
-        font-size: 10.5px;
-        white-space: nowrap;
-        cursor: pointer;
-      }
-      .scl-mode-tab.active {
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-label-primary, #26251e);
-        box-shadow: 0 1px 3px rgba(0, 0, 0, .07);
-      }
-      .scl-mode-tab:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-ref-mini { display: flex; align-items: center; gap: 10px; }
-      .scl-ref-mini .scl-image-trigger { flex: none; width: auto; }
-      .scl-ref-mini img {
-        display: block;
-        width: 76px;
-        height: 100px;
-        object-fit: cover;
-        object-position: 50% 10%;
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-      }
-      .scl-ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; width: 100%; padding: 8px; }
-      .scl-ref-tile { position: relative; overflow: hidden; border: 1px solid var(--dsw-alias-border-l1, #e6e5e0); border-radius: var(--dsw-radius-md, 8px); background: var(--dsw-alias-bg-layer-1, #fff); }
-      .scl-ref-tile .scl-image-trigger { display: block; }
-      .scl-ref-tile img { display: block; width: 100%; max-height: 260px; object-fit: contain; background: var(--dsw-alias-bg-layer-2, #f4f2e7); }
-      .scl-ref-primary { position: absolute; top: 6px; left: 6px; padding: 2px 6px; border: 0; border-radius: 999px; background: var(--dsw-alias-bg-layer-1, #fff); color: var(--dsw-alias-label-primary, #26251e); font: inherit; font-size: 9px; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); cursor: pointer; }
-      .scl-ref-primary:disabled { opacity: .55; cursor: not-allowed; }
-      .scl-ref-remove { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: inherit; font-size: 9px; cursor: pointer; }
-      .scl-ref-remove:disabled { opacity: .5; cursor: not-allowed; }
-      .scl-ref-mini-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-      .scl-ref-mini-grid .scl-ref-tile { width: 64px; }
-      .scl-ref-mini-grid .scl-ref-tile img { max-height: 82px; }
-      .scl-ref-mini-multi { align-items: flex-start; }
-      .scl-ref-stage {
-        display: flex;
-        align-items: center;
         justify-content: center;
-        min-height: 460px;
-        padding: 12px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        overflow: hidden;
-      }
-      .scl-ref-stage .scl-image-trigger {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: auto;
-        max-width: 100%;
-        max-height: 560px;
-      }
-      .scl-ref-stage img {
-        display: block;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 560px;
-        object-fit: contain;
-      }
-      .scl-ref-stage-empty { min-height: 460px; }
-      .scl-ref-stage-empty .scl-preview-empty { padding: 30px; }
-      .scl-step-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 0 0 14px;
-        padding: 9px 10px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-      }
-      .scl-step-nav-hint { font-size: 10.5px; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-step-nav .scl-generate.scl-generate-inline { height: 30px; padding: 0 13px; }
-      .scl-ref-placeholder {
-        display: flex;
         flex: none;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        width: 76px;
-        height: 100px;
-        padding: 8px;
-        border: 1px dashed var(--dsw-alias-border-l2, #d8d4c4);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-tertiary, #807d72);
-        font-size: 9px;
-        line-height: 1.4;
-        text-align: center;
-      }
-      .scl-ref-mini strong { display: block; font-size: 11px; }
-      .scl-ref-mini span { display: block; margin-top: 3px; font-size: 10px; color: var(--dsw-alias-label-tertiary, #807d72); }
-      .scl-source-chars {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
         gap: 6px;
-        max-height: 260px;
-        overflow: auto;
-        padding-right: 2px;
+        height: 34px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 500;
+        white-space: nowrap;
       }
-      .scl-source-char {
-        padding: 0;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        overflow: hidden;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: inherit;
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
+      .scl-root .scl-icon-btn { width: 34px; padding: 0; color: var(--quiet); }
+      .scl-root :is(.scl-icon-btn,.scl-btn):enabled:hover { color: var(--accent); background: var(--tint); border-color: var(--edge); }
+      .scl-root .scl-icon-btn.danger:enabled:hover, .scl-root .scl-render-delete:hover { color: var(--danger); background: var(--soft); border-color: var(--danger); }
+      .scl-root :is(.scl-primary,.scl-generate) {
+        height: 40px;
+        padding: 0 18px;
+        border: none;
+        border-radius: 10px;
+        background: #6153da;
+        color: #fff;
+        box-shadow: inset 0 1px 0 #ffffff30, 0 3px 7px #5143ce24;
+        font-size: 14px;
+        font-weight: 600;
       }
-      .scl-source-char img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--dsw-alias-bg-layer-2, #f4f2e7); }
-      .scl-source-char span { display: block; padding: 5px 6px; overflow: hidden; font-size: 9.5px; text-overflow: ellipsis; white-space: nowrap; }
-      .scl-source-char.active { border-color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-source-current {
+      .scl-root .scl-generate { width: 100%; margin-top: 14px; }
+      .scl-root .scl-generate-inline { width: auto; margin: 0; height: 36px; padding: 0 14px; font-size: 13px; }
+      .scl-root :is(.scl-primary,.scl-generate):enabled:hover { background: #5142c8; color: white; box-shadow: 0 4px 12px #5143ce38; }
+      .scl-root :is(.scl-btn,.scl-generate,.scl-icon-btn):enabled:active { transform: scale(.97); }
+      .scl-root .scl-text-btn { color: var(--accent); font-size: 12px; }
+      .scl-root .scl-text-btn:hover { text-decoration: underline; }
+      .scl-mode-tabs, .scl-view-switch {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        margin-top: 10px;
-        padding-top: 8px;
-        border-top: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        font-size: 10.5px;
-        color: var(--dsw-alias-label-tertiary, #807d72);
+        background: var(--soft);
+        border-radius: 10px;
+        padding: 3px;
+        gap: 3px;
       }
-      .scl-text-btn:disabled { opacity: .45; cursor: not-allowed; }
-      .scl-source-char:disabled, .scl-pick-item:disabled { opacity: .55; cursor: not-allowed; }
-      .scl-text-btn {
-        padding: 0;
-        border: 0;
+      .scl-mode-tabs { margin-bottom: 14px; }
+      .scl-page-head .scl-mode-tabs { background: var(--line); margin: 0; }
+      .scl-root .scl-mode-tab, .scl-view-switch .scl-icon-btn {
+        flex: 1;
+        height: 32px;
+        border: none;
+        padding: 0 8px;
         background: transparent;
-        color: var(--dsw-alias-brand-primary, #f54e00);
-        font: inherit;
-        font-size: 10px;
-        cursor: pointer;
+        color: var(--quiet);
+        border-radius: 7px;
+        font-size: 12px;
       }
-      .scl-render-upload {
-        overflow: hidden;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
+      .scl-page-head .scl-mode-tab { padding: 0 16px; font-size: 13px; }
+      .scl-root .scl-mode-tab:hover { color: var(--accent); }
+      .scl-root :is(.scl-mode-tab,.scl-icon-btn)[aria-pressed=true] {
+        color: var(--accent);
+        background: var(--paper);
+        box-shadow: 0 1px 4px #1615321c;
+        font-weight: 600;
       }
-      .scl-render-upload .scl-image-trigger { display: flex; align-items: center; justify-content: center; height: 260px; }
-      .scl-render-upload img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-      .scl-render-upload .scl-actions { padding: 8px; border-top: 1px solid var(--dsw-alias-border-l1, #e6e5e0); background: var(--dsw-alias-bg-layer-1, #fff); }
-      .scl-asset-pick { margin-top: 10px; }
-      .scl-asset-pick:first-child { margin-top: 0; }
-      .scl-asset-pick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-      .scl-asset-pick-head strong { font-size: 10.5px; }
-      .scl-asset-pick-title { display: flex; align-items: center; gap: 6px; min-width: 0; }
-      .scl-asset-strip {
+      /* Galleries */
+      .scl-list-toolbar { margin-bottom: 18px; }
+      .scl-root .scl-chip { background: none; border-color: transparent; padding: 0 12px; color: var(--quiet); gap: 8px; }
+      .scl-chip span { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .85; }
+      .scl-root .scl-chip:hover { color: var(--accent); }
+      .scl-root .scl-chip[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+      .scl-chip-row { gap: 3px; }
+      .scl-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        height: 38px;
+        border-radius: 10px;
+        color: var(--muted);
+        padding: 0 8px 0 12px;
+        width: clamp(240px, 24cqw, 320px);
+        max-width: 100%;
+      }
+      .scl-search input { flex: 1; min-width: 0; padding: 0; color: var(--ink); border: none; background: none; outline: none; }
+      .scl-search .scl-icon-btn { border: none; width: 24px; height: 24px; }
+      .scl-char-grid, .scl-asset-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-        grid-auto-rows: 100px;
-        gap: 6px;
-        box-sizing: border-box;
-        max-height: 212px;
-        padding: 2px 2px 4px;
-        overflow-x: hidden;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px),1fr));
+        gap: clamp(14px, 1.6cqw, 22px);
       }
-      .scl-asset-strip::-webkit-scrollbar { width: 6px; }
-      .scl-asset-strip::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--dsw-alias-border-l2, #d8d5cb); }
-      .scl-pick-item {
+      .scl-char-card, .scl-root .scl-asset-card, .scl-panel, .scl-history {
+        min-width: 0;
+        position: relative;
+        background: var(--paper);
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        transition: border-color .2s, box-shadow .2s, transform .2s;
+      }
+      .scl-char-card, .scl-asset-card { overflow: hidden; }
+      .scl-char-card:is(:hover,:focus-within), .scl-root .scl-asset-card:hover {
+        border-color: var(--edge);
+        box-shadow: 0 7px 20px #22204d12;
+        transform: translateY(-2px);
+      }
+      .scl-root .scl-char-main {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+        padding: 10px 10px 0;
+      }
+      .scl-char-cover {
+        display: grid;
+        place-items: center;
+        grid-column: 1 / -1;
+        width: 100%;
+        grid-template: minmax(0,1fr) / minmax(0,1fr);
+        aspect-ratio: 1.45;
+        overflow: hidden;
+        border-radius: 10px;
+        color: var(--edge);
+        background: var(--soft);
+      }
+      .scl-char-cover img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; }
+      .scl-char-body { padding: 14px 6px 16px; min-width: 0; }
+      .scl-char-body strong, .scl-char-body span, .scl-asset-title strong,
+      .scl-pick-item span, .scl-source-char span, .scl-editor-title h1,
+      .scl-asset-pick-head strong, .scl-selection span, .scl-image-dialog-bar span {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .scl-char-body strong { font-size: 16px; font-weight: 650; }
+      .scl-char-body span { margin-top: 3px; font-size: 12px; color: var(--quiet); }
+      .scl-char-format { margin-inline: 6px; }
+      .scl-char-format.draft, .scl-badge.required { background: var(--tint); color: var(--accent); }
+      .scl-quick { display: flex; position: absolute; top: 18px; right: 18px; gap: 6px; }
+      .scl-quick .scl-icon-btn, .scl-root .scl-render-delete {
+        width: 30px;
+        height: 30px;
+        background: var(--paper);
+        box-shadow: 0 2px 8px #1615321c;
+      }
+      .scl-char-grid.compact { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .compact .scl-char-card { display: flex; align-items: center; padding-right: 14px; border-radius: 12px; }
+      .compact .scl-char-main { grid-template-columns: 92px minmax(0,1fr) auto; gap: 10px; padding: 8px; min-width: 0; }
+      .compact .scl-char-cover { grid-column: auto; }
+      .compact .scl-char-body { padding-block: 0; }
+      .compact .scl-quick { position: static; }
+      .scl-asset-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%,186px),1fr)); gap: 16px; }
+      .scl-root .scl-asset-card { display: flex; flex-direction: column; text-align: left; }
+      .scl-asset-cover { width: 100%; aspect-ratio: 3 / 4; background: var(--soft); overflow: hidden; }
+      .scl-asset-cover img { width: 100%; height: 100%; object-fit: contain; }
+      .scl-asset-body { width: 100%; padding: 12px; }
+      .scl-asset-title { flex-wrap: nowrap; gap: 6px; }
+      .scl-tag { font-size: 11px; padding: 2px 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+      .scl-asset-title .scl-tag { flex: none; color: var(--accent); background: var(--tint); }
+      .scl-asset-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+      .scl-asset-body .scl-asset-tags:empty { display: none; }
+      /* Editors */
+      .scl-editor-head > .scl-icon-btn { justify-self: end; }
+      .scl-editor-title h1 { font-size: 22px; }
+      .scl-steps { gap: 10px; }
+      .scl-root .scl-step { font-size: 13px; padding: 4px 0; }
+      .scl-step span {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        font-size: 12px;
+      }
+      .scl-step[aria-current] span { background: var(--accent); color: var(--paper); border: none; }
+      .scl-step-line { width: 40px; height: 1px; background: var(--line); }
+      .scl-workbench {
+        display: grid;
+        grid-template-columns: clamp(340px, 35%, 440px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .scl-col { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+      .scl-panel, .scl-history { padding: clamp(16px, 1.6cqw, 22px); }
+      .scl-panel-head, .scl-history-head, .scl-analyze-head { margin-bottom: 14px; }
+      .scl-panel-head > div:first-child { flex: 1 1 90px; }
+      .scl-panel-head .scl-actions { justify-content: flex-end; }
+      .scl-panel-head p, .scl-root .scl-hint, .scl-empty p, .scl-preview-empty p,
+      .scl-history-head span, .scl-analyze-result-info p, .scl-detail-en, .scl-error {
+        margin-top: 6px;
+        font-size: 12px;
+        line-height: 1.65;
+        color: var(--quiet);
+      }
+      .scl-root .scl-hint { margin-top: 10px; }
+      .scl-page-head .scl-hint, .scl-history-head span { margin: 0; }
+      .scl-root .scl-error { color: var(--danger); }
+      .scl-fields, .scl-analyze-fields, .scl-check-list, .scl-analyze-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+      }
+      .scl-field { display: grid; gap: 5px; min-width: 0; align-content: start; }
+      .scl-field > span { font-size: 12px; font-weight: 500; color: var(--quiet); }
+      .scl-field-wide { grid-column: 1 / -1; }
+      .scl-root :is(.scl-field input,textarea,.scl-url-input) {
+        width: 100%;
+        min-width: 0;
+        padding: 8px 10px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        outline: none;
+        transition: border-color .16s, box-shadow .16s;
+      }
+      .scl-field input, .scl-url-input { height: 36px; }
+      .scl-root textarea { resize: vertical; display: block; min-height: 80px; line-height: 1.65; }
+      .scl-root :is(input,textarea)::placeholder { color: var(--muted); }
+      .scl-root :is(.scl-field input,textarea,.scl-url-input):focus, .scl-search:focus-within {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--tint);
+      }
+      .scl-url-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+      .scl-root .scl-drop {
         display: flex;
         flex-direction: column;
-        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
         width: 100%;
-        height: 100px;
-        min-width: 0;
-        padding: 0;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        overflow: hidden;
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: inherit;
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
+        padding: 20px 12px;
+        min-height: 172px;
+        border: 1px dashed var(--edge);
+        border-radius: 12px;
+        background: var(--canvas);
+        color: var(--quiet);
+        font-size: 12px;
       }
-      .scl-pick-item img { display: block; flex: none; width: 100%; height: 78px; object-fit: cover; background: var(--dsw-alias-bg-layer-2, #f4f2e7); }
-      .scl-pick-item span { display: block; flex: none; box-sizing: border-box; height: 20px; padding: 2px 5px; overflow: hidden; font-size: 8.5px; line-height: 16px; color: var(--dsw-alias-label-tertiary, #807d72); text-overflow: ellipsis; white-space: nowrap; }
-      .scl-pick-item.active { border-color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-pick-item.active span { color: var(--dsw-alias-label-primary, #26251e); }
-      .scl-render-notes {
-        display: block;
-        box-sizing: border-box;
-        width: 100%;
-        min-height: 90px;
-        padding: 9px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
-        color: var(--dsw-alias-label-primary, #26251e);
-        font: inherit;
-        font-size: 11.5px;
-        line-height: 1.6;
-        resize: vertical;
-        outline: none;
+      .scl-drop > * { pointer-events: none; }
+      .scl-drop svg { color: var(--accent); margin-bottom: 6px; }
+      .scl-drop strong { font-size: 14px; font-weight: 600; color: var(--ink); }
+      .scl-drop .scl-drop-meta { font-size: 11px; }
+      .scl-root .scl-drop:is(:enabled:hover,.dragging) { background: var(--tint); border-color: var(--accent); }
+      .scl-ref-bar, .scl-source-current { margin-top: 10px; color: var(--quiet); font-size: 12px; }
+      .scl-ref-bar { margin-bottom: 10px; }
+      .scl-ref-bar:last-child { margin-bottom: 0; }
+      .scl-ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px,100%),1fr)); gap: 8px; width: 100%; }
+      .scl-ref-tile { overflow: hidden; position: relative; border-radius: 10px; background: var(--soft); }
+      .scl-root .scl-image-trigger { display: flex; align-items: center; justify-content: center; min-width: 0; width: 100%; height: 100%; cursor: zoom-in; }
+      .scl-image-trigger img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      .scl-ref-tile img { width: 100%; height: 174px; }
+      .scl-root :is(.scl-ref-primary,.scl-ref-remove) {
+        position: absolute;
+        top: 6px;
+        padding: 4px 6px;
+        border-radius: 6px;
+        font-size: 11px;
+        box-shadow: 0 1px 5px #19153314;
       }
-      .scl-render-notes:focus { border-color: var(--dsw-alias-border-selected, #807d72); }
-      .scl-render-preview {
+      .scl-root .scl-ref-primary { left: 6px; background: var(--paper); color: var(--accent); }
+      .scl-root .scl-ref-remove { right: 6px; color: white; background: #19162ccc; }
+      .scl-root .scl-ref-remove:hover { background: var(--danger); }
+      .scl-ref-mini, .scl-ref-mini-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; }
+      .scl-ref-mini-grid { gap: 6px; }
+      .scl-ref-mini-grid img { width: 56px; height: 72px; object-fit: cover; object-position: top; }
+      .scl-ref-mini span { display: block; color: var(--quiet); }
+      .scl-ref-placeholder { padding: 18px; border: 1px dashed var(--line); border-radius: 9px; }
+      .scl-ref-stage, .scl-preview, .scl-render-preview, .scl-panel > .scl-preview-empty, .scl-empty {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 520px;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-md, 8px);
-        background: var(--dsw-alias-bg-layer-2, #f4f2e7);
+        min-height: clamp(320px, 50dvh, 570px);
+        border: 1px solid var(--line);
+        border-radius: 12px;
         overflow: hidden;
+        background: radial-gradient(circle, var(--line) .8px, transparent 1px) 0 0 / 16px 16px, var(--canvas);
       }
-      .scl-render-preview img {
-        display: block;
-        width: auto;
+      .scl-preview img { width: 100%; max-height: 63dvh; }
+      .scl-ref-stage { padding: 14px; }
+      .scl-ref-stage .scl-ref-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); }
+      .scl-ref-stage img { height: auto; max-height: 54dvh; }
+      .scl-preview-empty, .scl-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 18px;
+      }
+      .scl-preview-empty b { font-size: 15px; font-weight: 600; }
+      .scl-empty { background-color: var(--paper); min-height: clamp(340px, 58dvh, 630px); }
+      .scl-empty h2 { font-size: 20px; }
+      .scl-empty p { font-size: 13px; }
+      .scl-empty :is(.scl-actions,.scl-btn) { margin-top: 18px; }
+      .scl-art {
+        position: relative;
+        width: 116px;
+        height: 94px;
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      .scl-art::before, .scl-art::after, .scl-art div {
+        content: "";
+        position: absolute;
+        inset: 7px 26px;
+        border-radius: 12px;
+        border: 1px solid var(--edge);
+        background: var(--tint);
+        transform: rotate(-18deg) translate(-12px,1px);
+      }
+      .scl-art::after { transform: rotate(18deg) translate(12px,1px); }
+      .scl-art div {
+        display: grid;
+        place-items: center;
+        transform: translateY(-4px);
+        background: var(--paper);
+        box-shadow: 0 8px 16px #32207e14;
+        z-index: 1;
+      }
+      .scl-art > svg { position: absolute; right: -4px; top: -7px; z-index: 2; }
+      .scl-loader { width: 32px; height: 32px; border: 3px solid var(--edge); border-top-color: var(--accent); border-radius: 50%; animation: scl-spin .85s linear infinite; margin-bottom: 12px; }
+      @keyframes scl-spin { to { transform: rotate(360deg); } }
+      .scl-card-templates-wrap { position: relative; margin-bottom: 16px; }
+      .scl-card-templates { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+      .scl-root .scl-card-template {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 8px;
+        padding: 9px;
+        font-size: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      .scl-card-template-visual { width: 100%; }
+      .scl-card-template-visual svg { width: 100%; height: 58px; }
+      .scl-card-template-hint { color: var(--quiet); font-size: 11px; }
+      .scl-template-popover {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 8px);
+        inset-inline: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        pointer-events: none;
+        box-shadow: 0 8px 25px #1c174620;
+      }
+      .scl-template-popover svg { width: min(52%,270px); }
+      .scl-template-popover span { display: block; font-size: 12px; color: var(--quiet); }
+      .scl-check-list { gap: 8px; }
+      .scl-check { display: flex; align-items: flex-start; padding: 10px; gap: 7px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); }
+      .scl-check input { margin: 3px 0 0; accent-color: var(--accent); }
+      .scl-check small { display: block; margin-top: 3px; color: var(--quiet); font-size: 11px; }
+      .scl-check.active { border-color: var(--edge); background: var(--tint); }
+      .scl-analyze-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+      .scl-analyze-card { padding: 14px; border: 1px solid var(--line); min-width: 0; border-radius: 12px; }
+      .scl-analyze-result img { width: 100%; border-radius: 8px; margin-bottom: 12px; }
+      /* Render selections and history */
+      .scl-source-chars, .scl-asset-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fill,minmax(92px,1fr));
+        gap: 8px;
+        max-height: 222px;
+        padding: 3px;
+        overflow: auto;
+        scrollbar-width: thin;
+      }
+      .scl-asset-strip { grid-template-columns: repeat(auto-fill,minmax(68px,1fr)); }
+      .scl-root :is(.scl-source-char,.scl-pick-item), .scl-render-item {
+        position: relative;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: left;
+      }
+      .scl-source-char img, .scl-pick-item img { width: 100%; height: 76px; object-fit: contain; background: var(--soft); }
+      .scl-source-char span, .scl-pick-item span { font-size: 11px; padding: 4px 6px; }
+      .scl-root :is(.scl-source-char,.scl-pick-item,.scl-card-template):hover { border-color: var(--edge); }
+      .scl-root :is(.scl-source-char,.scl-pick-item,.scl-card-template,.scl-render-item).active {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+        background: var(--tint);
+        color: var(--accent);
+      }
+      .scl-root :is(.scl-source-char,.scl-pick-item,.scl-card-template).active::after {
+        content: "✓";
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 17px;
+        line-height: 17px;
+        font-size: 12px;
+        border-radius: 50%;
+        font-weight: bold;
+        text-align: center;
+        color: var(--paper);
+        background: var(--accent);
+      }
+      .scl-asset-pick-head { margin-bottom: 6px; flex-wrap: nowrap; }
+      .scl-asset-pick-head button { flex: none; }
+      .scl-render-upload img { max-height: 250px; border-radius: 10px; }
+      .scl-render-upload .scl-actions { margin-top: 10px; justify-content: center; }
+      .scl-render-preview { height: clamp(330px,52dvh,750px); }
+      .scl-render-preview img { height: 100%; }
+      .scl-selection { margin-top: 12px; gap: 6px; }
+      .scl-root .scl-selection button {
         max-width: 100%;
-        max-height: 640px;
-        object-fit: contain;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: var(--accent);
+        background: var(--tint);
+        padding: 4px 8px;
+        border-radius: 7px;
       }
-      .scl-render-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
-      .scl-render-item {
+      .scl-selection span { max-width: 14em; }
+      .scl-render-grid { display: flex; gap: 10px; overflow: auto; scrollbar-width: thin; padding: 3px; }
+      .scl-render-item { flex: none; width: 74px; }
+      .scl-render-thumb, .scl-render-thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+      .scl-root .scl-render-delete { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; border-radius: 8px; width: 25px; height: 25px; }
+      .scl-root :is(.scl-image-trigger,.scl-render-thumb,.scl-char-main):focus-visible { outline-offset: -3px; }
+      /* Media viewer and asset details */
+      .scl-image-dialog, .scl-asset-dialog {
+        margin: auto;
+        padding: 0;
+        max-width: 96vw;
+        max-height: 94dvh;
+        background: var(--paper);
+        color: var(--ink);
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 12px 75px #11112640;
         overflow: hidden;
-        border: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        border-radius: var(--dsw-radius-sm, 6px);
-        background: var(--dsw-alias-bg-layer-1, #fff);
       }
-      .scl-render-item.active { border-color: var(--dsw-alias-brand-primary, #f54e00); }
-      .scl-render-thumb { display: block; width: 100%; padding: 0; border: 0; background: var(--dsw-alias-bg-layer-2, #f4f2e7); cursor: pointer; }
-      .scl-render-thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-      .scl-render-delete {
-        width: 100%;
-        padding: 4px 5px;
-        border: 0;
-        border-top: 1px solid var(--dsw-alias-border-l1, #e6e5e0);
-        background: var(--dsw-alias-bg-layer-1, #fff);
-        color: var(--dsw-alias-state-error-primary, #b23b2b);
-        font: inherit;
-        font-size: 8.5px;
-        cursor: pointer;
+      .scl-root dialog::backdrop { background: #111321b8; backdrop-filter: blur(5px); }
+      .scl-image-dialog-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; }
+      .scl-image-dialog-bar span { flex: 1; font-weight: 600; }
+      .scl-zoom-area { max-height: calc(94dvh - 58px); overflow: auto; }
+      .scl-root .scl-zoom { display: block; width: max-content; margin: auto; cursor: zoom-in; }
+      .scl-zoom img { max-width: 96vw; max-height: calc(94dvh - 58px); object-fit: contain; }
+      .scl-root .scl-zoom[aria-pressed=true] { cursor: zoom-out; }
+      .scl-zoom[aria-pressed=true] img { max-width: none; max-height: none; }
+      .scl-asset-dialog { width: min(1000px,94vw); }
+      .scl-detail { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+      .scl-detail-media { display: grid; place-items: center; background: var(--soft); }
+      .scl-detail-media img { max-width: 100%; max-height: 94dvh; object-fit: contain; }
+      .scl-detail-info { max-height: 94dvh; padding: 24px; overflow: auto; }
+      .scl-detail-head h2 { margin-top: 4px; font-size: 22px; }
+      .scl-kicker, .scl-detail-label { color: var(--accent); font-size: 12px; font-weight: 600; }
+      .scl-root .scl-detail-desc { margin-top: 16px; white-space: pre-wrap; line-height: 1.75; }
+      .scl-detail-fields { margin-top: 14px; }
+      .scl-detail-row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 12px; }
+      .scl-detail-row span { color: var(--quiet); }
+      .scl-detail-row strong { font-weight: 500; }
+      .scl-detail-prompt { margin-top: 14px; padding: 14px; border-radius: 10px; background: var(--soft); }
+      .scl-detail-prompt pre { margin: 6px 0 0; font: 12px/1.7 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .scl-toast {
+        position: fixed;
+        z-index: 80;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: min(520px,95cqw);
+        border-radius: 10px;
+        padding: 11px 16px;
+        color: var(--paper);
+        background: var(--ink);
+        box-shadow: 0 6px 26px #16153222;
+        pointer-events: none;
       }
-      .scl-assets-error { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-      @media (max-width: 820px) {
-        .scl-detail { grid-template-columns: 1fr; }
-        .scl-detail-media { max-height: 40vh; }
-        .scl-detail-info { max-height: 50vh; }
-        .scl-analyze-grid { grid-template-columns: 1fr; }
+      @media (hover: hover) and (pointer: fine) {
+        .scl-char-grid:not(.compact) .scl-quick, .scl-root .scl-render-delete { opacity: 0; transition: opacity .16s; pointer-events: none; }
+        .scl-char-grid:not(.compact) .scl-char-card:is(:hover,:focus-within) .scl-quick,
+        .scl-render-item:is(:hover,:focus-within) .scl-render-delete { opacity: 1; pointer-events: auto; }
       }
-      @media (max-width: 820px) {
-        .scl-workbench { grid-template-columns: 1fr; }
-        .scl-preview { min-height: 300px; }
-        .scl-render-preview { min-height: 300px; }
+      @media (prefers-reduced-motion: reduce) {
+        .scl-root *, .scl-root button { transition: none; animation: none; }
+        .scl-root .scl-char-card:hover, .scl-root .scl-asset-card:hover { transform: none; }
       }
-      @media (max-width: 620px) {
-        .scl-shell { padding: 22px 18px 54px; }
-        .scl-fields { grid-template-columns: 1fr; }
-        .scl-empty { display: block; }
+      @media (max-width: 740px) {
+        .scl-detail { grid-template-columns: 1fr; max-height: 94dvh; overflow: auto; }
+        .scl-detail-media img { max-height: 38dvh; }
+        .scl-detail-info { max-height: none; overflow: visible; padding: 16px; }
+      }
+      @container studio (min-width: 841px) {
+        .scl-workbench > .scl-col.scl-sticky {
+          position: sticky;
+          top: 16px;
+        }
+        .scl-render-page .scl-col:first-child .scl-generate { display: none; }
+      }
+      @container studio (max-width: 1000px) {
+        .scl-version { display: none; }
+        .scl-shell { padding-inline: 22px; }
+        .scl-workbench { gap: 14px; }
+        .scl-steps { gap: 6px; }
+        .scl-step-line { width: 20px; }
+      }
+      @container studio (max-width: 840px) {
+        .scl-workbench { grid-template-columns: minmax(0,1fr); }
+        .scl-page-head { padding: 22px 0 16px; }
+        .scl-editor-head { grid-template-columns: minmax(0,1fr) auto; }
+        .scl-steps { grid-area: 2 / 1 / 3 / -1; justify-content: center; }
+        .scl-step-line { width: 50px; }
+        .scl-list-toolbar .scl-actions { width: 100%; }
+        .scl-search { width: auto; flex: 1; min-width: 0; }
+        .scl-char-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .scl-asset-grid { grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); }
+        .scl-ref-stage, .scl-preview, .scl-render-preview, .scl-panel > .scl-preview-empty { min-height: 280px; }
+      }
+      @container studio (max-width: 660px) {
+        .scl-topbar { grid-template-columns: 1fr auto; height: auto; gap: 6px; padding-top: 12px; }
+        .scl-tabs { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; height: 46px; gap: 0; }
+        .scl-root .scl-tab { flex: 1; font-size: 13px; gap: 5px; }
+        .scl-shell { padding-inline: 14px; }
+        .scl-page-head h1 { font-size: 21px; }
+        .scl-page-head .scl-mode-tab { padding: 0 9px; }
+        .scl-root .scl-chip { padding: 0 8px; gap: 5px; font-size: 12px; }
+        .scl-char-format { font-size: 10px; }
+        .compact .scl-char-main { grid-template-columns: 66px minmax(0,1fr); }
+        .compact .scl-char-format { display: none; }
+        .scl-char-grid:not(.compact) { grid-template-columns: minmax(0,1fr); }
+        .scl-asset-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+        .scl-card-templates { gap: 5px; }
+        .scl-root .scl-card-template { padding: 6px 2px; flex-direction: column; }
+        .scl-card-template-visual svg { height: 40px; }
+        .scl-root .scl-mode-tab { padding-inline: 5px; gap: 2px; }
+        .scl-editor-title { gap: 6px; }
+        .scl-panel-head > div:first-child { flex-basis: 120px; }
+        .scl-panel-head .scl-actions { justify-content: flex-start; }
+      }
+      @container studio (max-width: 360px) {
+        .scl-panel { padding: 12px; }
+        .scl-fields, .scl-analyze-fields, .scl-check-list { grid-template-columns: minmax(0,1fr); }
+        .scl-step-line { width: 14px; }
+        .scl-root .scl-mode-tab { padding: 0 3px; font-size: 11px; }
+        .scl-root .scl-tab { font-size: 12px; }
+        .scl-panel-head .scl-actions { gap: 5px; }
+        .scl-root .scl-generate-inline { padding-inline: 9px; }
       }
     `
 
@@ -1504,6 +1029,7 @@ window.__ModuleLoader__.load({
     function ImageDialog({ image, onClose }) {
       const dialog = useRef(null)
       const [status, setStatus] = useState('')
+      const [zoomed, setZoomed] = useState(false)
       useEffect(() => {
         if (!dialog.current.open) dialog.current.showModal()
       }, [])
@@ -1515,47 +1041,126 @@ window.__ModuleLoader__.load({
         onClick: (e) => { if (e.target === e.currentTarget) e.currentTarget.close() },
       },
         h('div', { className: 'scl-image-dialog-bar' },
-          h('span', { role: 'status' }, status),
-          h(Btn, { onClick: () => copyImage(image.src, setStatus) }, '复制图片'),
-          h(Btn, { onClick: () => dialog.current.close() }, '关闭'),
+          h('span', { role: 'status' }, status || image.alt),
+          h(Btn, { icon: 'copy', onClick: () => copyImage(image.src, setStatus) }, '复制图片'),
+          h(IconBtn, { icon: 'close', label: '关闭', onClick: () => dialog.current.close() }),
         ),
-        h('img', { src: image.src, alt: image.alt }),
+        h('div', { className: 'scl-zoom-area' },
+          h('button', {
+            type: 'button', className: 'scl-zoom', 'aria-pressed': zoomed,
+            title: zoomed ? '适应窗口' : '查看原图', onClick: () => setZoomed(!zoomed),
+          }, h('img', { src: image.src, alt: image.alt })),
+        ),
       )
     }
 
-    function CopyIcon({ size = 14 }) {
-      return h('svg', { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
-        h('rect', { x: 5, y: 5, width: 8, height: 8, rx: 1.5 }),
-        h('path', { d: 'M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5' }),
+    const paths = {
+      card: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM6.5 18c1.5-4.3 9.5-4.3 11 0',
+      assets: 'm12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+      render: 'M13 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M3 17l5-5 5 5 3-3 4 4M19 2c.4 2.5 1.5 3.6 4 4-2.5.4-3.6 1.5-4 4-.4-2.5-1.5-3.6-4-4 2.5-.4 3.6-1.5 4-4Z',
+      plus: 'M5 12h14M12 5v14',
+      search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+      close: 'M6 6l12 12M18 6 6 18',
+      trash: 'M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7',
+      expand: 'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
+      check: 'm5 12 4.5 4.5L19 7',
+      grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+      list: 'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+      back: 'M20 12H4m7-7-7 7 7 7',
+      next: 'M4 12h16m-7-7 7 7-7 7',
+      upload: 'M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+      spark: 'M10 4c1 6 2.5 7.5 8 9-5.5 1.5-7 3-8 9-1-6-2.5-7.5-8-9 5.5-1.5 7-3 8-9ZM19 2v6m-3-3h6',
+      copy: 'M10 9h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM4 15a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1',
+      download: 'M12 3v13m-5-5 5 5 5-5M4 20h16',
+    }
+
+    function Icon({ name, size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 24 24', fill: 'none',
+        stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round',
+        strokeLinejoin: 'round', 'aria-hidden': true,
+      }, h('path', { d: paths[name] }))
+    }
+
+    function StudioHeader({ tab, onChange, version, saveState, assetCount }) {
+      const saved = saveState === 'error' ? '保存失败' : saveState === 'saving' ? '保存中…' : '已保存'
+      return h('header', { className: 'scl-topbar' },
+        h('div', { className: 'scl-brand', title: 'SleepyZone Character Studio v' + version },
+          h('svg', { width: 36, height: 36, viewBox: '0 0 36 36', 'aria-hidden': true },
+            h('rect', { width: 36, height: 36, rx: 11, fill: '#6255de' }),
+            h('path', { fill: 'white', d: 'M17 6a12 12 0 1 0 13 15A10 10 0 0 1 17 6Z' }),
+            h('path', { fill: 'white', d: 'M24 6Q24.6 11.4 30 12Q24.6 12.6 24 18Q23.4 12.6 18 12Q23.4 11.4 24 6' }),
+          ),
+          h('div', null, h('strong', null, 'SleepyZone'), h('small', null, 'Character Studio')),
+        ),
+        h('nav', { className: 'scl-tabs', 'aria-label': '角色工坊' },
+          ...[['card', '角色卡'], ['assets', '素材库'], ['render', '角色图']].map(([key, label]) =>
+            h('button', {
+              key, type: 'button', className: 'scl-tab',
+              'aria-current': tab === key ? 'page' : undefined,
+              onClick: () => onChange(key),
+            }, h(Icon, { name: key, size: 18 }), label),
+          ),
+        ),
+        h('div', { className: 'scl-state' },
+          h('span', { className: 'scl-version' }, 'v' + version),
+          h('span', { role: 'status', className: 'scl-save ' + (tab === 'assets' ? 'assets' : saveState) },
+            tab === 'assets' ? assetCount + ' 项素材' : saved,
+          ),
+        ),
       )
     }
 
-    function DownloadIcon({ size = 14 }) {
-      return h('svg', { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
-        h('path', { d: 'M8 2.5v7' }),
-        h('path', { d: 'm4.8 6.6 3.2 3.2 3.2-3.2' }),
-        h('path', { d: 'M2.5 12.5h11' }),
+    function SearchBox({ value, onChange, placeholder }) {
+      const input = useRef(null)
+      const clear = () => {
+        onChange('')
+        input.current?.focus()
+      }
+      return h('div', { className: 'scl-search', role: 'search' },
+        h(Icon, { name: 'search' }),
+        h('input', {
+          ref: input, value, placeholder, 'aria-label': placeholder, spellCheck: false,
+          onChange: (e) => onChange(e.target.value),
+          onKeyDown: (e) => {
+            if (e.key === 'Escape' && value && !e.nativeEvent.isComposing) {
+              e.stopPropagation()
+              clear()
+            }
+          },
+        }),
+        value && h(IconBtn, { label: '清除搜索', icon: 'close', onClick: clear }),
       )
     }
 
-    function IconBtn({ label, onClick, icon, disabled }) {
+    function FilterBar({ options, value, onChange, label }) {
+      return h('div', { className: 'scl-chip-row', role: 'group', 'aria-label': label },
+        ...options.map(([key, text, count]) => h('button', {
+          key, type: 'button', className: 'scl-chip', 'aria-pressed': value === key,
+          onClick: () => onChange(key),
+        }, text, h('span', null, count))),
+      )
+    }
+
+    function EmptyArt({ icon = 'card' }) {
+      return h('div', { className: 'scl-art', 'aria-hidden': true },
+        h('div', null, h(Icon, { name: icon, size: 36 })),
+        h(Icon, { name: 'spark', size: 23 }),
+      )
+    }
+
+    function IconBtn({ label, onClick, icon, disabled, pressed }) {
       return h('button', {
-        type: 'button',
-        className: 'scl-icon-btn',
-        onClick,
-        disabled,
-        title: label,
-        'aria-label': label,
-      }, icon === 'copy' ? h(CopyIcon) : h(DownloadIcon))
+        type: 'button', className: 'scl-icon-btn' + (icon === 'trash' ? ' danger' : ''), onClick, disabled,
+        title: label, 'aria-label': label, 'aria-pressed': pressed,
+      }, h(Icon, { name: icon }))
     }
 
-    function Btn({ children, onClick, disabled }) {
+    function Btn({ children, onClick, disabled, primary, icon }) {
       return h('button', {
-        type: 'button',
-        className: 'scl-btn',
-        onClick,
-        disabled,
-      }, children)
+        type: 'button', className: primary ? 'scl-btn scl-primary' : 'scl-btn',
+        onClick, disabled,
+      }, icon && h(Icon, { name: icon }), children)
     }
 
     function Field({ field, value, onChange, disabled }) {
@@ -1626,7 +1231,8 @@ window.__ModuleLoader__.load({
       return item ? item.label : type
     }
 
-    function AssetDialog({ item, onClose, onDelete, notify }) {
+    function AssetDialog({ item, onClose, onDelete }) {
+      const [feedback, setFeedback] = useState('')
       const dialog = useRef(null)
       useEffect(() => {
         if (!dialog.current.open) dialog.current.showModal()
@@ -1652,12 +1258,13 @@ window.__ModuleLoader__.load({
                 item.nameEn ? h('p', { className: 'scl-detail-en' }, item.nameEn) : null,
               ),
               h('div', { className: 'scl-actions' },
-                h(Btn, { onClick: () => copyImage(src, notify) }, '复制图片'),
-                h(Btn, { onClick: () => copyText(item.prompt || '', notify, '已复制 prompt') }, '复制 prompt'),
-                h(Btn, { onClick: () => onDelete(item) }, '删除'),
-                h(Btn, { onClick: () => dialog.current.close() }, '关闭'),
+                h(Btn, { icon: 'copy', onClick: () => copyImage(src, setFeedback) }, '复制图片'),
+                h(Btn, { onClick: () => copyText(item.prompt || '', setFeedback, '已复制 prompt') }, '复制 prompt'),
+                h(IconBtn, { icon: 'trash', label: '删除素材', onClick: () => onDelete(item) }),
+                h(IconBtn, { icon: 'close', label: '关闭', onClick: () => dialog.current.close() }),
               ),
             ),
+            feedback && h('p', { className: 'scl-hint', role: 'status' }, feedback),
             item.desc ? h('p', { className: 'scl-detail-desc' }, item.desc) : null,
             item.tags && item.tags.length
               ? h('div', { className: 'scl-asset-tags' }, ...item.tags.map((tag) => h('span', { key: tag, className: 'scl-tag' }, tag)))
@@ -2032,6 +1639,7 @@ window.__ModuleLoader__.load({
           acceptFile(e.dataTransfer?.files)
         },
       },
+        h(Icon, { name: 'upload', size: 26 }),
         h('strong', null, uploading ? '参考图上传中…' : refIds.length ? '添加参考图' : '上传参考图'),
         h('span', null, '拖入、粘贴图片，或点击选择（可多选）'),
         h('span', { className: 'scl-drop-meta' }, 'PNG / JPG / WebP · 每张 ' + formatBytes(settings.maxUploadBytes) + ' 内 · 最多 ' + MAX_REFERENCE_IMAGES + ' 张'),
@@ -2041,7 +1649,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'scl-panel-head' },
           h('div', null,
             h('h2', null, '参考图'),
-            h('p', null, '同一角色的多张图一起解析；第一张是主参考，姿势以它为准，其他图辅助确认细节。'),
+            h('p', null, '主参考决定姿势，其他图片用于补充细节。'),
           ),
           h('span', { className: 'scl-badge required' }, '必填'),
         ),
@@ -2092,7 +1700,7 @@ window.__ModuleLoader__.load({
         settings.allowRemoteImageFetch
           ? h('div', { className: 'scl-url-row' },
               h('input', {
-                className: 'scl-url-input',
+                className: 'scl-url-input', 'aria-label': '参考图网址',
                 value: urlInput,
                 placeholder: '或粘贴图片 URL',
                 spellCheck: false,
@@ -2103,14 +1711,14 @@ window.__ModuleLoader__.load({
               h(Btn, { onClick: fetchUrl, disabled: busy || !urlInput.trim() }, fetching ? '抓取中…' : '抓取'),
             )
           : null,
-        h('p', { className: 'scl-hint' }, '仅支持 PNG / JPG / WebP，每张 ' + formatBytes(settings.maxUploadBytes) + ' 内，最多 ' + MAX_REFERENCE_IMAGES + ' 张；请使用你有权使用的参考图。'),
+        h('p', { className: 'scl-hint' }, '请使用你有权使用的参考图。'),
       )
 
       const renderTypesPanel = () => h('section', { className: 'scl-panel' },
         h('div', { className: 'scl-panel-head' },
           h('div', null,
             h('h2', null, '入库类型'),
-            h('p', null, '默认四类都解析；取消不想入库的类型。'),
+            h('p', null, '勾选需要入库的素材。服装含鞋履，也可单独保存鞋履。'),
           ),
         ),
         h('div', { className: 'scl-check-list' },
@@ -2135,7 +1743,7 @@ window.__ModuleLoader__.load({
           className: 'scl-generate',
           disabled: !refIds.length || busy,
           onClick: analyze,
-        }, analyzing ? '解析中…' : '解析参考图'),
+        }, h(Icon, { name: 'spark' }), analyzing ? '解析中…' : '解析参考图'),
         h('p', { className: 'scl-hint' },
           !refIds.length ? '先上传或抓取一张参考图；可以一次放多张。' : analyzing ? 'Codex 正在解析，通常 20–40 秒。' : '解析约 20–40 秒；同一角色的多张图会一起解析。',
         ),
@@ -2251,32 +1859,17 @@ window.__ModuleLoader__.load({
       })()
 
       const renderLibrary = () => h('div', null,
-        h('div', { className: 'scl-asset-toolbar' },
-          h('div', { className: 'scl-chip-row' },
-            h('button', {
-              type: 'button',
-              className: 'scl-chip' + (filter === 'all' ? ' active' : ''),
-              onClick: () => setFilter('all'),
-            }, '全部 ' + total),
-            ...prompts.ASSET_TYPES.map((type) => h('button', {
-              key: type.key,
-              type: 'button',
-              className: 'scl-chip' + (filter === type.key ? ' active' : ''),
-              onClick: () => setFilter(type.key),
-            }, type.label + ' ' + ((data?.[type.key]?.items || []).length))),
-          ),
+        h('div', { className: 'scl-list-toolbar' },
+          h(FilterBar, {
+            label: '素材类型', value: filter, onChange: setFilter,
+            options: [['all', '全部', total], ...prompts.ASSET_TYPES.map(({ key, label }) =>
+              [key, label, data?.[key]?.items?.length || 0])],
+          }),
           h('div', { className: 'scl-actions' },
-            h('input', {
-              className: 'scl-search',
-              value: query,
-              placeholder: '搜索名称、描述、标签或 prompt',
-              spellCheck: false,
-              onChange: (e) => setQuery(e.target.value),
-            }),
-            h(Btn, { onClick: () => copyText(libraryDir, notify, '已复制库路径') }, '复制路径'),
+            h(SearchBox, { value: query, onChange: setQuery, placeholder: '搜索名称、描述、标签或 prompt' }),
+            h(IconBtn, { label: '复制路径 ' + libraryDir, icon: 'copy', onClick: () => copyText(libraryDir, notify, '已复制库路径') }),
           ),
         ),
-        h('p', { className: 'scl-hint' }, libraryDir ? '库目录：' + libraryDir : ''),
         filteredItems.length
           ? h('div', { className: 'scl-asset-grid' },
               ...filteredItems.map((item) => h('button', {
@@ -2308,26 +1901,26 @@ window.__ModuleLoader__.load({
           : h('div', { className: 'scl-empty' },
               h('div', null,
                 h('h2', null, total ? '没有匹配的素材' : '素材库还是空的'),
-                h('p', null, total ? '换个关键词或类型试试。' : '到「入库」扔一张参考图，解析后生成第一张素材。'),
+                h('p', null, total ? '换个关键词或类型试试。' : '在「素材入库」添加参考图，解析后生成第一张素材。'),
               ),
-              total ? null : h('div', { className: 'scl-actions' },
-                h(Btn, { onClick: () => setSubTab('ingest') }, '去入库'),
-              ),
+              total
+                ? h(Btn, { onClick: () => { setQuery(''); setFilter('all') } }, '清除筛选')
+                : h(Btn, { primary: true, icon: 'plus', onClick: () => setSubTab('ingest') }, '去入库'),
             ),
+        libraryDir && h('p', { className: 'scl-hint' }, '库目录：' + libraryDir),
       )
 
       return h('div', { className: 'scl-assets' },
-        h('div', { className: 'scl-subtabs' },
-          h('button', {
-            type: 'button',
-            className: 'scl-subtab' + (subTab === 'ingest' ? ' active' : ''),
-            onClick: () => setSubTab('ingest'),
-          }, '入库'),
-          h('button', {
-            type: 'button',
-            className: 'scl-subtab' + (subTab === 'library' ? ' active' : ''),
-            onClick: () => setSubTab('library'),
-          }, '素材库 ' + total),
+        h('div', { className: 'scl-page-head' },
+          h('h1', null, '素材库'),
+          h('div', { className: 'scl-mode-tabs' },
+            ...[['ingest', '素材入库', 'plus'], ['library', '浏览素材', 'grid']].map(([key, label, icon]) =>
+              h('button', {
+                key, type: 'button', className: 'scl-mode-tab', 'aria-pressed': subTab === key,
+                onClick: () => setSubTab(key),
+              }, h(Icon, { name: icon }), label),
+            ),
+          ),
         ),
         !loaded
           ? h('div', { className: 'scl-panel' }, h('p', { className: 'scl-hint' }, '正在读取素材库…'))
@@ -2360,8 +1953,9 @@ window.__ModuleLoader__.load({
                       ),
                       !analysis
                         ? h('div', { className: 'scl-preview-empty' },
-                            h('b', null, 'ASSET ANALYSIS'),
-                            h('p', null, refIds.length ? '点「解析参考图」开始。' : '先上传参考图。'),
+                            analyzing ? h('span', { className: 'scl-loader' }) : h(EmptyArt, { icon: 'assets' }),
+                            h('b', null, analyzing ? '正在解析参考图' : '等待解析'),
+                            h('p', null, analyzing ? '通常需要 20–40 秒。' : refIds.length ? '点击「解析参考图」开始。' : '添加参考图后，选择需要的素材类型。'),
                           )
                         : selectedTypes.length
                           ? h('div', { className: 'scl-analyze-grid' },
@@ -2378,7 +1972,6 @@ window.__ModuleLoader__.load({
           item: detail,
           onClose: () => setDetail(null),
           onDelete: deleteItem,
-          notify,
         }),
       )
     }
@@ -2491,6 +2084,7 @@ window.__ModuleLoader__.load({
       const [generating, setGenerating] = useState(false)
       const [uploading, setUploading] = useState(false)
       const [dragging, setDragging] = useState(false)
+      const [assetTab, setAssetTab] = useState('hair')
       const [activeRenderId, setActiveRenderId] = useState(null)
       const [previewImage, setPreviewImage] = useState(null)
       const fileInput = useRef(null)
@@ -2711,6 +2305,7 @@ window.__ModuleLoader__.load({
           acceptFile(e.dataTransfer?.files?.[0])
         },
       },
+        h(Icon, { name: 'upload', size: 26 }),
         h('strong', null, uploading ? '图片上传中…' : '上传图片'),
         h('span', null, '拖入、粘贴图片，或点击选择'),
         h('span', { className: 'scl-drop-meta' }, 'PNG / JPG / WebP · ' + formatBytes(settings.maxUploadBytes) + ' 内'),
@@ -2721,7 +2316,7 @@ window.__ModuleLoader__.load({
         const chosen = selectedEntry(type)
         return h('div', { className: 'scl-asset-pick', key: type },
           h('div', { className: 'scl-asset-pick-head' },
-            h('strong', null, assetTypeLabel(type)),
+            h('strong', null, chosen?.name || '选择' + assetTypeLabel(type)),
             chosen
               ? h('button', {
                   type: 'button',
@@ -2744,6 +2339,7 @@ window.__ModuleLoader__.load({
                       type: 'button',
                       className: 'scl-pick-item' + (selected[type] === item.id ? ' active' : ''),
                       title: item.name || '素材',
+                      'aria-pressed': selected[type] === item.id,
                       disabled: generating,
                       onClick: () => pickAsset(type, item.id),
                     },
@@ -2757,26 +2353,29 @@ window.__ModuleLoader__.load({
       }
 
       return h('div', { className: 'scl-render-page' },
+        h('div', { className: 'scl-page-head' },
+          h('h1', null, '角色图'),
+          h('span', { className: 'scl-hint' }, '3:4 · 单人角色图'),
+        ),
         h('div', { className: 'scl-workbench' },
           h('div', { className: 'scl-col' },
             h('section', { className: 'scl-panel' },
               h('div', { className: 'scl-panel-head' },
                 h('div', null,
                   h('h2', null, '角色参考'),
-                  h('p', null, '选角色卡或上传图片；不选也可以生成。'),
                 ),
                 h('span', { className: 'scl-badge' }, '可选'),
               ),
               h('div', { className: 'scl-mode-tabs' },
                 h('button', {
                   type: 'button',
-                  className: 'scl-mode-tab' + (sourceMode === 'character' ? ' active' : ''),
+                  className: 'scl-mode-tab', 'aria-pressed': sourceMode === 'character',
                   disabled: generating,
                   onClick: () => setSourceMode('character'),
                 }, '选择角色卡'),
                 h('button', {
                   type: 'button',
-                  className: 'scl-mode-tab' + (sourceMode === 'upload' ? ' active' : ''),
+                  className: 'scl-mode-tab', 'aria-pressed': sourceMode === 'upload',
                   disabled: generating,
                   onClick: () => setSourceMode('upload'),
                 }, '上传图片'),
@@ -2791,6 +2390,7 @@ window.__ModuleLoader__.load({
                             type: 'button',
                             className: 'scl-source-char' + (characterId === character.id ? ' active' : ''),
                             disabled: generating,
+                            'aria-pressed': characterId === character.id,
                             onClick: () => chooseCharacter(character),
                           },
                             h('img', { src, alt: character.profile?.name || '角色卡', loading: 'lazy' }),
@@ -2837,7 +2437,6 @@ window.__ModuleLoader__.load({
               h('div', { className: 'scl-panel-head' },
                 h('div', null,
                   h('h2', null, '素材'),
-                  h('p', null, '发型 / 服装 / 鞋履 / 姿势各选一个；每类最多显示两行，更多可滚动；服装自带鞋履，默认不选鞋。'),
                 ),
                 h('span', { className: 'scl-badge' }, selectedCount ? '已选 ' + selectedCount : '可选'),
               ),
@@ -2847,21 +2446,25 @@ window.__ModuleLoader__.load({
                     h(Btn, { onClick: loadAssets }, '重试'),
                   )
                 : h('div', null,
-                    renderAssetStrip('hair'),
-                    renderAssetStrip('outfit'),
-                    renderAssetStrip('shoe'),
-                    renderAssetStrip('pose'),
+                    h('div', { className: 'scl-mode-tabs', role: 'group', 'aria-label': '选择素材类型' },
+                      ...prompts.ASSET_TYPES.map(({ key, label }) => h('button', {
+                        key, type: 'button', className: 'scl-mode-tab',
+                        'aria-pressed': assetTab === key, onClick: () => setAssetTab(key),
+                      }, label, selectedEntry(key) && h(Icon, { name: 'check', size: 14 }))),
+                    ),
+                    renderAssetStrip(assetTab),
+                    h('p', { className: 'scl-hint' }, '每类可选一项。服装自带鞋履，另选鞋履可替换套装鞋。'),
                   ),
             ),
             h('section', { className: 'scl-panel' },
               h('div', { className: 'scl-panel-head' },
                 h('div', null,
                   h('h2', null, '其他信息'),
-                  h('p', null, '场景、光线、表情、风格等；选填。'),
+                  h('p', null, '选填场景、光线、表情和风格。'),
                 ),
               ),
               h('textarea', {
-                className: 'scl-render-notes',
+                className: 'scl-render-notes', 'aria-label': '其他信息',
                 value: notes,
                 placeholder: '例如：傍晚的河堤，穿深色外套，表情放松，电影感。',
                 spellCheck: false,
@@ -2871,15 +2474,15 @@ window.__ModuleLoader__.load({
               h('button', {
                 type: 'button',
                 className: 'scl-generate',
-                onClick: generate,
-              }, generating ? '生成中…' : uploading ? '上传中…' : '生成角色图'),
+                disabled: generating || uploading, onClick: generate,
+              }, h(Icon, { name: 'spark' }), generating ? '生成中…' : uploading ? '上传中…' : '生成角色图'),
             ),
           ),
-          h('div', { className: 'scl-col' },
+          h('div', { className: 'scl-col scl-sticky' },
             h('section', { className: 'scl-panel' },
               h('div', { className: 'scl-panel-head' },
                 h('div', null,
-                  h('h2', null, '角色图'),
+                  h('h2', null, '生成预览'),
                   h('p', null, activeRender
                     ? (activeRender.characterName || '未命名') + ' · ' + formatTime(activeRender.createdAt)
                     : '生成后可复制或下载。'),
@@ -2888,39 +2491,50 @@ window.__ModuleLoader__.load({
                   h('button', {
                     type: 'button',
                     className: 'scl-generate scl-generate-inline',
-                    onClick: generate,
-                  }, generating ? '生成中…' : uploading ? '上传中…' : '生成角色图'),
+                    disabled: generating || uploading, onClick: generate,
+                  }, h(Icon, { name: 'spark' }), generating ? '生成中…' : uploading ? '上传中…' : '生成角色图'),
                   h(IconBtn, {
                     label: '复制图片',
                     icon: 'copy',
-                    onClick: copyActive,
+                    disabled: !activeUrl || generating, onClick: copyActive,
                   }),
                   h(IconBtn, {
                     label: '下载图片',
                     icon: 'download',
-                    onClick: downloadActive,
+                    disabled: !activeUrl || generating, onClick: downloadActive,
                   }),
                 ),
               ),
               h('div', { className: 'scl-render-preview' },
                 generating
                   ? h('div', { className: 'scl-preview-empty' },
-                      h('b', null, 'GENERATING'),
+                      h('span', { className: 'scl-loader' }),
                       h('p', null, 'Codex 正在生成角色图…'),
                       h('p', null, '通常需要 30–90 秒，请不要关闭页面。'),
                     )
                   : activeRender
                     ? h(ImageTrigger, {
                         src: activeUrl,
-                        alt: (activeRender.characterName || '角色图') + '角色图',
+                        alt: (activeRender.characterName || '') + '角色图',
                         onPreview: setPreviewImage,
                       })
                     : h('div', { className: 'scl-preview-empty' },
-                        h('b', null, 'CHARACTER IMAGE'),
-                        h('p', null, '选角色卡或上传图片，配上素材和文字，点「生成角色图」。'),
+                        h(EmptyArt, { icon: 'render' }),
+                        h('b', null, '角色图预览'),
+                        h('p', null, '选择角色与素材，或只填写场景描述即可生成。'),
                       ),
               ),
-              h('p', { className: 'scl-hint' }, '角色卡、素材都不是必选；只填其他信息也能生成。'),
+              selectedCount > 0 && h('div', { className: 'scl-selection' },
+                ...prompts.ASSET_TYPES.map(({ key, label }) => {
+                  const entry = selectedEntry(key)
+                  return entry && h('button', {
+                    type: 'button', key, disabled: generating,
+                    'aria-label': '移除' + label + ' · ' + (entry.name || '未命名'),
+                    title: '移除' + label + ' · ' + (entry.name || '未命名'),
+                    onClick: () => pickAsset(key, entry.id),
+                  }, h('span', null, entry.name || label), h(Icon, { name: 'close', size: 13 }))
+                }),
+              ),
             ),
             renders && renders.length
               ? h('section', { className: 'scl-history' },
@@ -2936,17 +2550,19 @@ window.__ModuleLoader__.load({
                       h('button', {
                         type: 'button',
                         className: 'scl-render-thumb',
+                        'aria-pressed': activeRender?.id === render.id,
+                        'aria-label': '查看' + (render.characterName || '角色图') + ' ' + formatTime(render.createdAt),
                         onClick: () => setActiveRenderId(render.id),
                       }, h('img', {
                         src: imageUrl(render.imageId),
-                        alt: (render.characterName || '角色图') + '角色图',
+                        alt: (render.characterName || '') + '角色图',
                         loading: 'lazy',
                       })),
                       h('button', {
                         type: 'button',
-                        className: 'scl-render-delete',
+                        className: 'scl-render-delete', title: '删除角色图', 'aria-label': '删除角色图',
                         onClick: () => removeRender(render),
-                      }, '删除'),
+                      }, h(Icon, { name: 'trash', size: 14 })),
                     )),
                   ),
                 )
@@ -2957,33 +2573,32 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function CharacterListItem({ character, onOpen, onDelete }) {
+    function CharacterListItem({ character, onOpen, onPreview, onDelete }) {
       const name = character.profile?.name || '未命名角色'
       const imageId = character.card?.imageId || character.referenceImageId
-      const meta = [character.profile?.age, character.profile?.region, character.profile?.occupation]
-        .filter(Boolean)
-        .join(' · ')
+      const alt = name + (character.card ? '角色卡' : '参考图')
+      const { age, region, occupation } = character.profile
+      const meta = [/^\d+$/.test(age) ? age + ' 岁' : age, region, occupation].filter(Boolean).join(' · ')
+      const template = prompts.CARD_TEMPLATES.find((item) => item.key === character.card?.template)
       return h('article', { className: 'scl-char-card' },
-        h('button', {
-          type: 'button',
-          className: 'scl-char-cover',
-          onClick: onOpen,
-          title: '打开角色',
-        },
-          imageId
-            ? h('img', {
-                src: imageUrl(imageId),
-                alt: name + (character.card ? '角色卡' : '参考图'),
-                loading: 'lazy',
-              })
-            : h('span', { className: 'scl-char-initial' }, name.slice(0, 1)),
-        ),
-        h('div', { className: 'scl-char-body' },
-          h('button', { type: 'button', className: 'scl-char-main', onClick: onOpen },
-            h('strong', null, name),
-            h('span', null, character.card ? (meta || '已生成角色卡') : '草稿 · 未生成角色卡'),
+        h('button', { type: 'button', className: 'scl-char-main', onClick: onOpen, title: '打开 ' + name },
+          h('span', { className: 'scl-char-cover' },
+            imageId
+              ? h('img', { src: imageUrl(imageId), alt, loading: 'lazy' })
+              : h(Icon, { name: 'card', size: 44 }),
           ),
-          h('button', { type: 'button', className: 'scl-char-delete', onClick: onDelete }, '删除'),
+          h('span', { className: 'scl-char-body' },
+            h('strong', null, name),
+            h('span', null, meta || (character.card ? '已生成角色卡' : '待完善资料')),
+          ),
+          h('span', { className: 'scl-char-format' + (template ? '' : ' draft') }, template?.label || '草稿'),
+        ),
+        h('div', { className: 'scl-quick' },
+          imageId && h(IconBtn, {
+            label: '预览' + alt, icon: 'expand',
+            onClick: () => onPreview({ src: imageUrl(imageId), alt }),
+          }),
+          h(IconBtn, { label: '删除角色 ' + name, icon: 'trash', onClick: onDelete }),
         ),
       )
     }
@@ -3096,6 +2711,8 @@ window.__ModuleLoader__.load({
       const [step, setStep] = useState(1)
       const [cardTemplate, setCardTemplate] = useState('classic')
       const [cardTemplateHover, setCardTemplateHover] = useState(null)
+      const [charFilter, setCharFilter] = useState('all')
+      const [compact, setCompact] = useState(false)
       const [charQuery, setCharQuery] = useState('')
       const [tab, setTab] = useState('card')
       const [assetCount, setAssetCount] = useState(0)
@@ -3111,9 +2728,22 @@ window.__ModuleLoader__.load({
       const [refMode, setRefMode] = useState('upload')
       const [refPrompt, setRefPrompt] = useState('')
       const [pathInput, setPathInput] = useState('')
+      const root = useRef(null)
+      const scrollPositions = useRef(new Map())
       const toastTimer = useRef(null)
       const fileInput = useRef(null)
       const pasteHandler = useRef(null)
+
+      // Restore each workspace independently, including the list after editing a card.
+      const screen = tab === 'card' ? (view === 'editor' ? selectedId + ':' + step : 'list') : tab
+      React.useLayoutEffect(() => {
+        const panel = root.current
+        if (!panel) return
+        panel.scrollTop = scrollPositions.current.get(screen) || 0
+        return () => { scrollPositions.current.set(screen, panel.scrollTop) }
+      }, [screen, loaded])
+
+      useEffect(() => () => clearTimeout(toastTimer.current), [])
 
       const notify = (text, duration = 3200) => {
         setToast(text)
@@ -3190,7 +2820,7 @@ window.__ModuleLoader__.load({
         : []
       const renders = store?.renders || []
       const charQueryText = charQuery.trim().toLowerCase()
-      const filteredCharacters = charQueryText
+      const matching = charQueryText
         ? characters.filter((character) => [
             character.profile?.name,
             character.profile?.region,
@@ -3199,13 +2829,14 @@ window.__ModuleLoader__.load({
             character.profile?.personality,
           ].join(' ').toLowerCase().includes(charQueryText))
         : characters
+      const readyCount = matching.filter((item) => item.card).length
+      const filteredCharacters = charFilter === 'all' ? matching
+        : matching.filter((item) => Boolean(item.card) === (charFilter === 'ready'))
       const selected = characters.find((character) => character.id === selectedId) || null
       const referenceIds = selected?.referenceImageIds?.length
         ? selected.referenceImageIds
         : selected?.referenceImageId ? [selected.referenceImageId] : []
       const hasReferences = referenceIds.length > 0
-      const referenceId = referenceIds[0] || null
-      const referenceUrl = referenceId ? imageUrl(referenceId) : ''
       const card = selected?.card || null
       const cardUrl = card ? imageUrl(card.imageId) : ''
       const characterName = selected?.profile?.name || '未命名角色'
@@ -3248,6 +2879,8 @@ window.__ModuleLoader__.load({
         setStore((prev) => ({ ...prev, characters: [character, ...prev.characters] }))
         setSelectedId(character.id)
         setView('editor')
+        setCharFilter('all')
+        setCharQuery('')
         setStep(1)
         setCardTemplate('classic')
         setRefMode('upload')
@@ -3591,6 +3224,7 @@ window.__ModuleLoader__.load({
           acceptFile(e.dataTransfer?.files)
         },
       },
+        h(Icon, { name: 'upload', size: 26 }),
         h('strong', null, uploading ? '参考图上传中…' : hasReferences ? '添加参考图' : '上传参考图'),
         h('span', null, '拖入、粘贴图片，或点击选择（可多选）'),
         h('span', { className: 'scl-drop-meta' }, 'PNG / JPG / WebP · 每张 ' + formatBytes(settings.maxUploadBytes) + ' 内 · 最多 ' + MAX_REFERENCE_IMAGES + ' 张'),
@@ -3611,47 +3245,46 @@ window.__ModuleLoader__.load({
       }
 
       const renderList = () => h('div', null,
-        h('div', { className: 'scl-list-toolbar' },
-          h('div', { className: 'scl-list-info' },
-            h('span', { className: 'scl-brand' }, filteredCharacters.length + ' / ' + characters.length + ' 个角色'),
-            h('input', {
-              className: 'scl-search',
-              value: charQuery,
-              placeholder: '搜索姓名、地区、职业',
-              spellCheck: false,
-              onChange: (e) => setCharQuery(e.target.value),
-            }),
-          ),
-          h(Btn, { onClick: createCharacter }, '新建角色'),
+        h('div', { className: 'scl-page-head' },
+          h('h1', null, '我的角色', h('span', { className: 'scl-count' }, characters.length)),
+          characters.length > 0 && h(Btn, { primary: true, icon: 'plus', onClick: createCharacter }, '新建角色'),
         ),
-        characters.length
-          ? filteredCharacters.length
-            ? h('div', { className: 'scl-char-grid' },
-                ...filteredCharacters.map((character) => h(CharacterListItem, {
-                  key: character.id,
-                  character,
-                  onOpen: () => openCharacter(character),
-                  onDelete: () => deleteCharacter(character),
-                })),
+        characters.length > 0 && h('div', { className: 'scl-list-toolbar' },
+          h(FilterBar, {
+            label: '角色状态', value: charFilter, onChange: setCharFilter,
+            options: [['all', '全部', matching.length], ['ready', '已生成', readyCount], ['draft', '草稿', matching.length - readyCount]],
+          }),
+          h('div', { className: 'scl-actions' },
+            h(SearchBox, { value: charQuery, onChange: setCharQuery, placeholder: '搜索姓名、地区、职业' }),
+            h('div', { className: 'scl-view-switch', role: 'group', 'aria-label': '显示方式' },
+              h(IconBtn, { label: '网格视图', icon: 'grid', pressed: !compact, onClick: () => setCompact(false) }),
+              h(IconBtn, { label: '列表视图', icon: 'list', pressed: compact, onClick: () => setCompact(true) }),
+            ),
+          ),
+        ),
+        filteredCharacters.length
+          ? h('div', { className: 'scl-char-grid' + (compact ? ' compact' : '') },
+              ...filteredCharacters.map((character) => h(CharacterListItem, {
+                key: character.id,
+                character,
+                onOpen: () => openCharacter(character),
+                onPreview: setPreviewImage,
+                onDelete: () => deleteCharacter(character),
+              })),
+            )
+          : characters.length
+            ? h('div', { className: 'scl-empty' },
+                h(EmptyArt, { icon: 'search' }),
+                h('h2', null, '没有匹配的角色'),
+                h('p', null, '试试其他关键词，或切换角色状态。'),
+                h(Btn, { onClick: () => { setCharQuery(''); setCharFilter('all') } }, '清除筛选'),
               )
             : h('div', { className: 'scl-empty' },
-                h('div', null,
-                  h('h2', null, '没有匹配的角色'),
-                  h('p', null, '换个姓名、地区或职业试试。'),
-                ),
-                h('div', { className: 'scl-actions' },
-                  h(Btn, { onClick: () => setCharQuery('') }, '清除搜索'),
-                ),
-              )
-          : h('div', { className: 'scl-empty' },
-              h('div', null,
-                h('h2', null, '还没有角色'),
-                h('p', null, '新建角色，上传 / 生成一张参考图，再生成角色卡。'),
+                h(EmptyArt),
+                h('h2', null, '创建第一个角色'),
+                h('p', null, '上传或生成参考图，补全角色资料，再选择喜欢的卡面版式。'),
+                h(Btn, { primary: true, icon: 'plus', onClick: createCharacter }, '新建角色'),
               ),
-              h('div', { className: 'scl-actions' },
-                h(Btn, { onClick: createCharacter }, '新建角色'),
-              ),
-            ),
       )
 
       const renderReferenceStep = () => h('div', { className: 'scl-workbench' },
@@ -3660,27 +3293,26 @@ window.__ModuleLoader__.load({
             h('div', { className: 'scl-panel-head' },
               h('div', null,
                 h('h2', null, '参考图来源'),
-                h('p', null, settings.allowLocalImagePaths ? '上传、Codex 生成，或从本地路径导入。' : '上传或用 Codex 生成参考图。'),
               ),
               h('span', { className: 'scl-badge required' }, '必填'),
             ),
             h('div', { className: 'scl-mode-tabs' },
               h('button', {
                 type: 'button',
-                className: 'scl-mode-tab' + (refMode === 'upload' ? ' active' : ''),
+                className: 'scl-mode-tab', 'aria-pressed': refMode === 'upload',
                 disabled: busy,
                 onClick: () => setRefMode('upload'),
               }, '上传'),
               h('button', {
                 type: 'button',
-                className: 'scl-mode-tab' + (refMode === 'generate' ? ' active' : ''),
+                className: 'scl-mode-tab', 'aria-pressed': refMode === 'generate',
                 disabled: busy,
                 onClick: () => setRefMode('generate'),
               }, 'Codex 生成'),
               settings.allowLocalImagePaths
                 ? h('button', {
                     type: 'button',
-                    className: 'scl-mode-tab' + (refMode === 'path' ? ' active' : ''),
+                    className: 'scl-mode-tab', 'aria-pressed': refMode === 'path',
                     disabled: busy,
                     onClick: () => setRefMode('path'),
                   }, '本地路径')
@@ -3706,13 +3338,13 @@ window.__ModuleLoader__.load({
                       disabled: busy || !refPrompt.trim(),
                       onClick: generateReference,
                     }, generatingReference ? '生成中…' : '生成参考图'),
-                    h('p', { className: 'scl-hint' }, 'Codex 会生成一张干净的身份参考图；通常 30–90 秒。'),
+                    h('p', { className: 'scl-hint' }, 'Codex 生成参考图通常需要 30–90 秒。'),
                   )
                 : settings.allowLocalImagePaths
                   ? h('div', null,
                     h('div', { className: 'scl-url-row' },
                       h('input', {
-                        className: 'scl-url-input',
+                        className: 'scl-url-input', 'aria-label': '参考图本地路径',
                         value: pathInput,
                         placeholder: '/Users/you/Pictures/ref.png 或 ~/Pictures/ref.png',
                         spellCheck: false,
@@ -3737,15 +3369,18 @@ window.__ModuleLoader__.load({
                 e.target.value = ''
               },
             }),
-            h('p', { className: 'scl-hint' }, '仅支持成年角色；请使用你有权使用的参考图。'),
+            h('p', { className: 'scl-hint' }, '仅支持成年角色，请使用你有权使用的参考图。'),
+            h('button', {
+              type: 'button', className: 'scl-generate', disabled: busy || !hasReferences,
+              onClick: () => setStep(2),
+            }, '下一步 · 基本信息', h(Icon, { name: 'next' })),
           ),
         ),
         h('div', { className: 'scl-col' },
           h('section', { className: 'scl-panel' },
             h('div', { className: 'scl-panel-head' },
               h('div', null,
-                h('h2', null, '参考图'),
-                h('p', null, hasReferences ? referenceCountLabel + ' · 已设置' : '设置后在这里查看'),
+                h('h2', null, '参考图预览'),
               ),
               hasReferences ? h('span', { className: 'scl-badge' }, referenceIds.length + ' 张') : null,
             ),
@@ -3769,9 +3404,9 @@ window.__ModuleLoader__.load({
                 )
               : h('div', { className: 'scl-ref-stage scl-ref-stage-empty' },
                   h('div', { className: 'scl-preview-empty' },
-                    h('b', null, 'REFERENCE'),
-                    h('p', null, '上传、生成或导入后，参考图会显示在这里。'),
-                    h('p', null, '同一角色的多张图，角度、光线和细节越全，生成越准。'),
+                    h(EmptyArt, { icon: 'render' }),
+                    h('b', null, '等待添加参考图'),
+                    h('p', null, '添加同一角色的不同角度，有助于保持细节一致。'),
                   ),
                 ),
             hasReferences
@@ -3790,7 +3425,6 @@ window.__ModuleLoader__.load({
             h('div', { className: 'scl-panel-head' },
               h('div', null,
                 h('h2', null, '参考图'),
-                h('p', null, hasReferences ? referenceCountLabel + '；换参考图会影响下一次生成。' : '还没有参考图；设置后可以重新生成。'),
               ),
               h('div', { className: 'scl-actions' },
                 h(Btn, { onClick: () => setStep(1), disabled: busy }, hasReferences ? '更换' : '设置'),
@@ -3804,7 +3438,7 @@ window.__ModuleLoader__.load({
                     )),
                   ),
                   h('div', null,
-                    h('strong', null, referenceIds.length + ' 张参考图'),
+                    h('strong', null, referenceIds.length + ' 张 · ' + referenceSourceLabel),
                     h('span', null, '会一起用于下一次生成'),
                   ),
                 )
@@ -3823,11 +3457,10 @@ window.__ModuleLoader__.load({
             h('div', { className: 'scl-panel-head' },
               h('div', null,
                 h('h2', null, '基本信息'),
-                h('p', null, 'Codex 会参考第一步提示词和参考图补全空字段；姓名按地区生成。'),
               ),
               h('div', { className: 'scl-actions' },
                 h(Btn, {
-                  onClick: completeProfile,
+                  icon: 'spark', onClick: completeProfile,
                   disabled: busy || !selected,
                 }, completing ? '补全中…' : 'Codex 补全'),
               ),
@@ -3851,10 +3484,10 @@ window.__ModuleLoader__.load({
                 }),
               ),
             ),
-            h('p', { className: 'scl-hint' }, '补全只填空字段，不会覆盖已填内容。'),
+            h('p', { className: 'scl-hint' }, 'Codex 参考图片和提示词，只补全空白项，按地区生成姓名。'),
           ),
         ),
-        h('div', { className: 'scl-col' },
+        h('div', { className: 'scl-col scl-sticky' },
           h('section', { className: 'scl-panel' },
             h('div', { className: 'scl-panel-head' },
               h('div', null,
@@ -3867,16 +3500,16 @@ window.__ModuleLoader__.load({
                   className: 'scl-generate scl-generate-inline',
                   disabled: busy || !hasReferences,
                   onClick: generateCard,
-                }, generating ? '生成中…' : '生成角色卡'),
+                }, h(Icon, { name: 'spark' }), generating ? '生成中…' : card ? '重新生成' : '生成角色卡'),
                 h(IconBtn, {
                   label: '复制图片',
                   icon: 'copy',
-                  onClick: copyCard,
+                  disabled: !cardUrl || generating, onClick: copyCard,
                 }),
                 h(IconBtn, {
                   label: '下载图片',
                   icon: 'download',
-                  onClick: downloadCard,
+                  disabled: !cardUrl || generating, onClick: downloadCard,
                 }),
               ),
             ),
@@ -3887,14 +3520,17 @@ window.__ModuleLoader__.load({
                   type: 'button',
                   className: 'scl-card-template' + (cardTemplate === item.key ? ' active' : ''),
                   disabled: busy,
+                  'aria-pressed': cardTemplate === item.key,
+                  'aria-label': item.label + '，' + item.hint,
                   onMouseEnter: () => setCardTemplateHover(item.key),
-                  onFocus: () => setCardTemplateHover(item.key),
+                  onFocus: (e) => { if (e.target.matches(':focus-visible')) setCardTemplateHover(item.key) },
                   onBlur: () => setCardTemplateHover(null),
-                  onClick: () => setCardTemplate(item.key),
+                  onKeyDown: (e) => { if (e.key === 'Escape') setCardTemplateHover(null) },
+                  onClick: () => { setCardTemplate(item.key); setCardTemplateHover(null) },
                 },
                   h('div', { className: 'scl-card-template-visual' }, h(TemplateDiagram, { template: item.key })),
                   h('strong', null, item.label),
-                  h('span', { className: 'scl-card-template-hint' }, item.hint),
+                  h('span', { className: 'scl-card-template-hint' }, item.hint.split(' · ')[0]),
                 )),
               ),
               hoveredTemplate
@@ -3907,11 +3543,10 @@ window.__ModuleLoader__.load({
                   )
                 : null,
             ),
-            h('p', { className: 'scl-hint' }, '悬停模板查看版式示意；三套模板统一使用经典卡面服装，生成前可以随时切换。'),
             h('div', { className: 'scl-preview' },
               generating
                 ? h('div', { className: 'scl-preview-empty' },
-                    h('b', null, 'GENERATING'),
+                    h('span', { className: 'scl-loader' }),
                     h('p', null, 'Codex 正在生成角色卡…'),
                     h('p', null, '通常需要 30–90 秒，请不要关闭页面。'),
                   )
@@ -3922,122 +3557,47 @@ window.__ModuleLoader__.load({
                       onPreview: setPreviewImage,
                     })
                   : h('div', { className: 'scl-preview-empty' },
-                      h('b', null, 'CHARACTER CARD'),
+                      h(EmptyArt),
+                      h('b', null, '角色卡预览'),
                       h('p', null, hasReferences ? '点「生成角色卡」开始。' : '先回第一步设置参考图。'),
                     ),
             ),
             h('p', { className: 'scl-hint' },
               !hasReferences
                 ? '当前角色卡可以查看；设置参考图后才能重新生成。'
-                : generating
-                  ? '正在生成，通常需要 30–90 秒。'
-                  : '通常需要 30–90 秒；生成时请保持页面打开。',
+                : card ? '重新生成将替换当前角色卡。点击图片可查看大图。' : '三种版式均使用经典卡面服装。悬停可查看版式示意。',
             ),
           ),
         ),
       )
 
       const renderEditor = () => h('div', null,
-        h('div', { className: 'scl-editor-head' },
-          h('div', null,
-            h('button', { type: 'button', className: 'scl-back', onClick: backToList }, '← 角色列表'),
-            h('h2', { className: 'scl-editor-title' }, characterName),
-            h('p', { className: 'scl-editor-meta' }, card ? '角色卡 · ' + formatTime(card.createdAt) : '草稿 · 尚未生成角色卡'),
+        h('div', { className: 'scl-page-head scl-editor-head' },
+          h('div', { className: 'scl-editor-title' },
+            h(IconBtn, { label: '返回角色列表', icon: 'back', onClick: backToList }),
+            h('h1', { title: characterName }, characterName),
+            !card && h('span', { className: 'scl-badge' }, '草稿'),
           ),
-          h('div', { className: 'scl-editor-actions' },
-            h(Btn, { onClick: () => deleteCharacter(selected), disabled: busy }, '删除角色'),
+          h('div', { className: 'scl-steps', 'aria-label': '角色卡制作步骤' },
+            h('button', {
+              type: 'button', className: 'scl-step', 'aria-current': step === 1 ? 'step' : undefined,
+              disabled: busy, onClick: () => setStep(1),
+            }, h('span', null, step === 2 && hasReferences ? h(Icon, { name: 'check' }) : '1'), '参考图'),
+            h('span', { className: 'scl-step-line' }),
+            h('button', {
+              type: 'button', className: 'scl-step', 'aria-current': step === 2 ? 'step' : undefined,
+              disabled: busy || (!hasReferences && !card), onClick: () => setStep(2),
+            }, h('span', null, '2'), '基本信息与生成'),
           ),
-        ),
-        h('div', { className: 'scl-steps' },
-          h('button', {
-            type: 'button',
-            className: 'scl-step' + (step === 1 ? ' active' : ''),
-            disabled: busy,
-            onClick: () => setStep(1),
-          }, '01 参考图'),
-          h('span', { className: 'scl-step-line' }),
-          h('button', {
-            type: 'button',
-            className: 'scl-step' + (step === 2 ? ' active' : ''),
-            disabled: busy || (!hasReferences && !card),
-            onClick: () => (hasReferences || card) ? setStep(2) : notify('先设置参考图'),
-          }, '02 基本信息'),
-        ),
-        h('div', { className: 'scl-step-nav' },
-          h('span', { className: 'scl-step-nav-hint' },
-            step === 1
-              ? (hasReferences ? referenceCountLabel + ' · 已设置' : '参考图必填')
-              : (hasReferences ? '检查资料后生成角色卡' : '设置参考图后才能重新生成'),
-          ),
-          h('div', { className: 'scl-actions' },
-            step === 1
-              ? h(Btn, { onClick: backToList }, '← 返回列表')
-              : h(Btn, { onClick: () => setStep(1), disabled: busy }, '← 上一步：参考图'),
-            step === 1
-              ? h('button', {
-                  type: 'button',
-                  className: 'scl-generate scl-generate-inline',
-                  disabled: busy || !hasReferences,
-                  onClick: () => setStep(2),
-                }, '下一步：基本信息 →')
-              : h('button', {
-                  type: 'button',
-                  className: 'scl-generate scl-generate-inline',
-                  disabled: busy || !hasReferences,
-                  onClick: generateCard,
-                }, generating ? '生成中…' : '生成角色卡 →'),
-          ),
+          h(IconBtn, { label: '删除角色', icon: 'trash', onClick: () => deleteCharacter(selected), disabled: busy }),
         ),
         step === 1 ? renderReferenceStep() : renderInfoStep(),
       )
 
-      return h('div', { className: 'scl-root' },
+      return h('div', { className: 'scl-root', ref: root },
         h('style', null, CSS),
         h('div', { className: 'scl-shell' },
-          h('header', { className: 'scl-topbar' },
-            h('div', { className: 'scl-brand' },
-              h('b', null, 'SleepyZone'),
-              ' / Character Studio',
-              h('span', { className: 'scl-version' }, 'v' + settings.version),
-            ),
-            h('span', { className: 'scl-brand' },
-              tab === 'card'
-                ? (saveState === 'error' ? '保存失败' : saveState === 'saving' ? '保存中…' : '已保存') + ' · ' + characters.length + ' CHARACTERS'
-                : tab === 'assets'
-                  ? assetCount + ' ASSETS'
-                  : (saveState === 'error' ? '保存失败' : saveState === 'saving' ? '保存中…' : '已保存') + ' · ' + renders.length + ' RENDERS',
-            ),
-          ),
-          h('div', { className: 'scl-page-head' },
-            h('div', null,
-              h('div', { className: 'scl-kicker' }, 'CHARACTER STUDIO'),
-              h('h1', null, tab === 'assets' ? '素材库' : tab === 'render' ? '角色图' : isEditor ? '角色卡' : '角色'),
-              h('p', null, tab === 'assets'
-                ? '把一张参考图拆成发型、服装、鞋履和姿势，生成白底素材图入库；服装自带鞋履，鞋履另存一份用于替换。'
-                : tab === 'render'
-                  ? '选角色卡或上传图片，配上素材，生成一张新的角色图。'
-                  : isEditor
-                    ? '第 ' + step + ' 步 · ' + (step === 1 ? '设置参考图' : '基本信息与生成')
-                    : '整理和管理你的角色卡。'),
-            ),
-            h('nav', { className: 'scl-tabs', 'aria-label': '实验室页面' },
-              h('button', {
-                type: 'button',
-                className: 'scl-tab' + (tab === 'card' ? ' active' : ''),
-                onClick: () => setTab('card'),
-              }, '角色卡'),
-              h('button', {
-                type: 'button',
-                className: 'scl-tab' + (tab === 'assets' ? ' active' : ''),
-                onClick: () => setTab('assets'),
-              }, '素材库'),
-              h('button', {
-                type: 'button',
-                className: 'scl-tab' + (tab === 'render' ? ' active' : ''),
-                onClick: () => setTab('render'),
-              }, '角色图'),
-            ),
-          ),
+          h(StudioHeader, { tab, onChange: setTab, version: settings.version, saveState, assetCount }),
           tab === 'card' && (isEditor ? renderEditor() : renderList()),
           h('div', { className: 'scl-assets-page', style: { display: tab === 'assets' ? 'block' : 'none' } },
             h(AssetBoundary, null, h(AssetsPage, { notify, onCount: setAssetCount, active: tab === 'assets', settings })),
@@ -4055,7 +3615,7 @@ window.__ModuleLoader__.load({
           ),
         ),
         previewImage && h(ImageDialog, { image: previewImage, onClose: () => setPreviewImage(null) }),
-        toast ? h('div', { className: 'scl-toast' }, toast) : null,
+        toast ? h('div', { className: 'scl-toast', role: 'status' }, toast) : null,
       )
     }
 
