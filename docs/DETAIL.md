@@ -83,6 +83,12 @@ SleepyZone Character Studio（角色工坊）在 DeepSeek Harness 里做三件�
 - 列表使用 460px WebP 缩略图，详情用原图
 - 「复制路径」得到库目录
 
+## 界面语言
+
+- UI 文案跟随 DSH 的 Language 设置（中文 / English），切换后实时更新；其他语言回退英文
+- 提示词、角色资料、素材名、模型输出和用户输入内容不做翻译
+- 日期格式随界面语言切换（zh-CN / en-US）
+
 ## 角色图
 
 顶部「角色图」tab：

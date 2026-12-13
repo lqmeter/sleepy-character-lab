@@ -39,6 +39,7 @@ A 3:4 render composed from a character card, outfit, pose, and scene notes. The 
 - **Asset library**: parse hair, outfit, shoe, and pose from multiple reference images of the same character; the first image is the primary pose reference; generate white-background assets and store them with JSON indexes; outfits include shoes by default, and a selected shoe can replace the outfit's shoes.
 - **Character renders**: start from a character card or an uploaded image, combine hair / outfit / shoe / pose assets with scene notes, and generate a 3:4 single-character image. Selected asset images are attached as image references, not just text. Recent renders are kept.
 - **Local-first**: no telemetry, no author-hosted server. Generated images and metadata stay in your local library; the only network calls are made by your local Codex CLI.
+- **Bilingual UI**: follows the DSH Language setting (`Settings → General → Language`). Chinese and English are supported and switch live; other DSH languages fall back to English. Generation prompts and user-entered content are not translated.
 
 ## Requirements
 

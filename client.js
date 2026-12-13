@@ -2,11 +2,12 @@ window.__ModuleLoader__.load({
   id: '@local/sleepy-character-lab',
   factory(require) {
     const React = require('react')
-    const h = React.createElement
+    const createElement = React.createElement
+    const h = (type, props, ...children) => createElement(type, translateProps(props), ...children.map(translateChild))
     const { useState, useEffect, useRef } = React
 
     const NS = 'characterLab'
-    const CLIENT_VERSION = '2.9.5'
+    const CLIENT_VERSION = '2.9.6'
     const PANEL_ID = 'character-lab'
     const API = '/plugin/sleepy-character-lab/api'
     const MAX_REFERENCE_IMAGES = 6
@@ -51,9 +52,540 @@ window.__ModuleLoader__.load({
     }
     let prompts
 
+    const EN_TEXT = {
+  "角色工坊": "Character Studio",
+  "无法读取本地库（HTTP ": "Could not read local library (HTTP ",
+  "本地库保存失败（HTTP ": "Could not save local library (HTTP ",
+  "图片保存失败（HTTP ": "Could not save image (HTTP ",
+  "图片删除失败（HTTP ": "Could not delete image (HTTP ",
+  "无法读取图片": "Could not read image",
+  "无法转换为 PNG": "Could not convert to PNG",
+  "读取图片失败": "Failed to read image",
+  "复制失败": "Copy failed",
+  "已复制图片": "Image copied",
+  "复制图片失败，请改用下载": "Could not copy image; download it instead",
+  "图片读取失败": "Failed to load image",
+  "缩略图生成失败": "Could not generate thumbnail",
+  "查看大图": "View full size",
+  "查看大图：": "View full size:",
+  "大图": "Full-size image",
+  "复制图片": "Copy image",
+  "关闭": "Close",
+  "适应窗口": "Fit to window",
+  "查看原图": "View original",
+  "保存失败": "Save failed",
+  "保存中…": "Saving…",
+  "已保存": "Saved",
+  "角色卡": "Character card",
+  "素材库": "Asset library",
+  "角色图": "Character render",
+  " 项素材": " assets",
+  "清除搜索": "Clear search",
+  "请求失败（HTTP ": "Request failed (HTTP ",
+  "已复制": "Copied",
+  "复制失败，请手动选择": "Copy failed; select manually",
+  "素材": "Asset",
+  "详情": "Details",
+  "未命名": "Untitled",
+  "已复制 prompt": "prompt copied",
+  "复制 prompt": "Copy prompt",
+  "删除素材": "Delete asset",
+  "来源：": "Source:",
+  "创建于 ": "Created ",
+  "无法读取素材库（HTTP ": "Could not read asset library (HTTP ",
+  "无法读取素材库": "Could not read asset library",
+  "最多 ": "Up to ",
+  " 张参考图": " reference images",
+  "已移除参考图": "Reference image removed",
+  "已设为姿势主参考": "Set as primary pose reference",
+  "请选择 PNG、JPG 或 WebP 图片": "Choose a PNG, JPG, or WebP image",
+  "参考图不能超过 ": "Reference image must be under ",
+  "参考图上传失败": "Reference image upload failed",
+  "已添加 ": "Added ",
+  "参考图已上传": "Reference image uploaded",
+  "参考图上传失败：": "Reference image upload failed:",
+  "未知错误": "Unknown error",
+  "先粘贴图片链接": "Paste an image link first",
+  "当前配置禁用了网络图片抓取": "Network image fetching is disabled",
+  "抓取参考图失败": "Could not fetch reference image",
+  "参考图已抓取，可以继续添加": "Reference image fetched; you can add more",
+  "抓取参考图失败：": "Could not fetch reference image:",
+  "参考图已移除": "Reference image removed",
+  "请先上传或抓取参考图": "Upload or fetch a reference image first",
+  "Codex 正在解析参考图…": "Codex is analyzing reference images…",
+  "解析失败": "Analysis failed",
+  "解析完成，校对资料后生成素材图": "Analysis complete. Review details, then generate asset images",
+  "解析失败：": "Analysis failed:",
+  "素材生成失败": "Asset generation failed",
+  "素材已入库": "Asset added to library",
+  "生成失败": "Generation failed",
+  "生成失败：": "Generation failed:",
+  "没有待生成的素材": "No assets to generate",
+  "删除「": "Delete “",
+  "删除失败": "Deletion failed",
+  "素材已删除": "Asset deleted",
+  "删除失败：": "Deletion failed:",
+  "参考图上传中…": "Uploading reference images…",
+  "添加参考图": "Add reference images",
+  "上传参考图": "Upload reference images",
+  "拖入、粘贴图片，或点击选择（可多选）": "Drop or paste images, or click to select multiple",
+  "PNG / JPG / WebP · 每张 ": "PNG / JPG / WebP · Each under ",
+  " 内 · 最多 ": " · Up to ",
+  " 张": " images",
+  "参考图": "Reference images",
+  "主参考决定姿势，其他图片用于补充细节。": "The primary reference sets the pose; other images add detail.",
+  "必填": "Required",
+  "素材参考图 ": "Asset reference image ",
+  "主参考": "Primary reference",
+  "设为主参考": "Set as primary reference",
+  "移除": "Remove",
+  "移除全部": "Remove all",
+  "参考图网址": "Reference image URL",
+  "或粘贴图片 URL": "Or paste an image URL",
+  "抓取中…": "Fetching…",
+  "抓取": "Fetch",
+  "请使用你有权使用的参考图。": "Use reference images you have permission to use.",
+  "入库类型": "Asset types",
+  "勾选需要入库的素材。服装含鞋履，也可单独保存鞋履。": "Select assets to add to the library. Outfits include shoes; you can save shoes separately.",
+  "解析中…": "Analyzing…",
+  "解析参考图": "Analyze reference images",
+  "先上传或抓取一张参考图；可以一次放多张。": "Upload or fetch a reference image first; you can add several at once.",
+  "Codex 正在解析，通常 20–40 秒。": "Codex is analyzing; this usually takes 20–40 seconds.",
+  "解析约 20–40 秒；同一角色的多张图会一起解析。": "Analysis takes about 20–40 seconds; images of the same character are analyzed together.",
+  "查看": "View",
+  "中文名": "Chinese name",
+  "英文名": "English name",
+  "描述": "Description",
+  "标签（逗号分隔）": "Tags (comma-separated)",
+  "生成中…": "Generating…",
+  "重试": "Retry",
+  "生成素材图": "Generate asset images",
+  "素材类型": "Asset type",
+  "全部": "All",
+  "搜索名称、描述、标签或 prompt": "Search names, descriptions, tags, or prompt",
+  "复制路径 ": "Copy path ",
+  "已复制库路径": "Library path copied",
+  "没有匹配的素材": "No matching assets",
+  "素材库还是空的": "Asset library is empty",
+  "换个关键词或类型试试。": "Try another keyword or type.",
+  "在「素材入库」添加参考图，解析后生成第一张素材。": "Add reference images in “Add assets,” then analyze and generate your first asset.",
+  "清除筛选": "Clear filters",
+  "去入库": "Add assets",
+  "库目录：": "Library directory:",
+  "素材入库": "Add assets",
+  "浏览素材": "Browse assets",
+  "正在读取素材库…": "Loading asset library…",
+  "素材库读取失败": "Could not load asset library",
+  "解析结果": "Analysis results",
+  "解析后在这里校对描述和 prompt，再生成白底素材图。": "Review descriptions and prompts here, then generate asset images on a white background.",
+  "生成选中 ": "Generate selected ",
+  " 项": " assets",
+  "正在解析参考图": "Analyzing reference images",
+  "等待解析": "Waiting for analysis",
+  "通常需要 20–40 秒。": "Usually takes 20–40 seconds.",
+  "点击「解析参考图」开始。": "Click “Analyze reference images” to start.",
+  "添加参考图后，选择需要的素材类型。": "Add reference images, then select asset types.",
+  "至少勾选一类素材。": "Select at least one asset type.",
+  "角色工坊加载失败": "Could not load Character Studio",
+  "刷新页面": "Refresh page",
+  "素材库加载失败": "Could not load asset library",
+  "角色图加载失败": "Could not load character renders",
+  "角色卡 · ": "Character card · ",
+  "上传图片": "Upload image",
+  "未选择": "None selected",
+  "图片不能超过 ": "Image must be under ",
+  "图片已上传": "Image uploaded",
+  "图片上传失败：": "Image upload failed:",
+  "已清除参考": "Reference cleared",
+  "正在生成，请等当前任务完成": "Generation in progress; wait for the current task",
+  "图片上传中，请稍候": "Image uploading; please wait",
+  "提示词模块未更新，请完全退出 DSH 后重开": "Prompt module was not updated. Fully quit DSH and reopen it",
+  "Codex 正在生成角色图…": "Codex is generating a character render…",
+  "角色图生成失败": "Character render generation failed",
+  "角色图已生成": "Character render generated",
+  "生成超时，请重试": "Generation timed out; try again",
+  "删除这张角色图？": "Delete this character render?",
+  "正在生成，完成后可以复制": "Generating; you can copy it when done",
+  "还没有生成角色图": "No character renders yet",
+  "正在生成，完成后可以下载": "Generating; you can download it when done",
+  "已开始下载": "Download started",
+  "图片上传中…": "Uploading image…",
+  "拖入、粘贴图片，或点击选择": "Drop or paste an image, or click to select",
+  " 内": " max",
+  "选择": "Select",
+  "清除": "Clear",
+  "读取中…": "Loading…",
+  "素材库暂无": "No assets yet",
+  "3:4 · 单人角色图": "3:4 · Single-character render",
+  "角色参考": "Character reference",
+  "可选": "Optional",
+  "选择角色卡": "Select character card",
+  "角色库里还没有可用的卡；也可以直接上传一张图片。": "No usable cards in the character library yet. You can upload an image instead.",
+  "更换": "Change",
+  "当前参考：": "Current reference:",
+  "清除参考": "Clear reference",
+  "生成时保持同一张脸、肤色、身高和体型；不复制参考图的排版和服装。": "Keep the same face, skin tone, height, and build; do not copy the reference image’s layout or outfit.",
+  "不选角色卡也可以生成；会按素材和文字生成一位原创成年角色。": "You can generate without a character card; assets and text will guide an original adult character.",
+  "已选 ": "Selected ",
+  "选择素材类型": "Select asset types",
+  "每类可选一项；选中的素材图会和角色卡一起作为参考图发送。服装自带鞋履，另选鞋履可替换套装鞋。": "Choose one per type. Selected asset images and the character card are sent as reference images. Outfits include shoes; separate shoes replace the outfit’s shoes.",
+  "其他信息": "Other details",
+  "选填场景、光线、表情和风格。": "Optional scene, lighting, expression, and style.",
+  "例如：傍晚的河堤，穿深色外套，表情放松，电影感。": "For example: A riverbank at dusk, dark jacket, relaxed expression, cinematic style.",
+  "上传中…": "Uploading…",
+  "生成角色图": "Generate character render",
+  "生成预览": "Generation preview",
+  "生成后可复制或下载。": "Copy or download after generation.",
+  "下载图片": "Download image",
+  "通常需要 30–90 秒，请不要关闭页面。": "Usually takes 30–90 seconds. Keep this page open.",
+  "角色图预览": "Character render preview",
+  "选择角色与素材，或只填写场景描述即可生成。": "Select a character and assets, or describe a scene to generate.",
+  "最近生成": "Recently generated",
+  "删除角色图": "Delete character render",
+  "未命名角色": "Unnamed character",
+  " 岁": " years old",
+  "打开 ": "Open ",
+  "已生成角色卡": "Character card generated",
+  "待完善资料": "Details needed",
+  "草稿": "Draft",
+  "预览": "Preview",
+  "删除角色 ": "Delete character ",
+  "无法读取本地库": "Could not read local library",
+  "本地库保存失败：": "Could not save local library:",
+  "正在读取本地库": "Loading local library",
+  "本地库读取失败": "Could not load local library",
+  "Codex 生成": "Codex generated",
+  "本地路径": "Local path",
+  "本地上传": "Local upload",
+  "未设置": "Not set",
+  "角色已删除": "Character deleted",
+  "先写一段角色提示词": "Write a character prompt first",
+  "Codex 正在生成参考图…": "Codex is generating a reference image…",
+  "参考图生成失败": "Reference image generation failed",
+  "参考图已生成，可以继续添加或下一步": "Reference image generated; add more or continue",
+  "参考图生成失败：": "Reference image generation failed:",
+  "先填写图片路径": "Enter an image path first",
+  "参考图导入失败": "Reference image import failed",
+  "参考图已导入": "Reference image imported",
+  "参考图导入失败：": "Reference image import failed:",
+  "基本信息补全失败": "Could not fill in basic information",
+  "已补全：": "Filled in:",
+  "没有需要补全的字段": "No empty fields to fill",
+  "补全失败：": "Could not fill in:",
+  "先设置参考图": "Set a reference image first",
+  "仅支持生成成年角色": "Only adult characters are supported",
+  "Codex 正在生成角色卡…": "Codex is generating a character card…",
+  "生成失败（HTTP ": "Generation failed (HTTP ",
+  "角色卡已生成": "Character card generated",
+  "还没有角色卡": "No character cards yet",
+  "角色图已删除": "Character render deleted",
+  "我的角色": "My characters ",
+  "新建角色": "New character",
+  "角色状态": "Character status",
+  "已生成": "Generated",
+  "搜索姓名、地区、职业": "Search name, region, or occupation",
+  "显示方式": "View",
+  "网格视图": "Grid view",
+  "列表视图": "List view",
+  "没有匹配的角色": "No matching characters",
+  "试试其他关键词，或切换角色状态。": "Try another keyword or character status.",
+  "创建第一个角色": "Create your first character",
+  "上传或生成参考图，补全角色资料，再选择喜欢的卡面版式。": "Upload or generate reference images, fill in character details, then choose a card layout.",
+  "参考图来源": "Reference image source",
+  "上传": "Upload",
+  "角色提示词": "Character prompt",
+  "例如：日本女性，27 岁，短发，摄影师，米色背景，全身正面参考图。": "For example: Japanese woman, 27, short hair, photographer, beige background, full-body front reference image.",
+  "生成参考图": "Generate reference image",
+  "Codex 生成参考图通常需要 30–90 秒。": "Codex usually takes 30–90 seconds to generate a reference image.",
+  "参考图本地路径": "Local reference image path",
+  "/Users/you/Pictures/ref.png 或 ~/Pictures/ref.png": "/Users/you/Pictures/ref.png or ~/Pictures/ref.png",
+  "导入中…": "Importing…",
+  "导入": "Import",
+  "路径由本机 Host 读取，图片会复制进本地库。": "The local Host reads this path and copies the image into the local library.",
+  "仅支持成年角色，请使用你有权使用的参考图。": "Only adult characters are supported. Use reference images you have permission to use.",
+  "下一步 · 基本信息": "Next · Basic information",
+  "参考图预览": "Reference image preview",
+  "角色参考图 ": "Character reference image ",
+  "等待添加参考图": "Waiting for reference images",
+  "添加同一角色的不同角度，有助于保持细节一致。": "Add different angles of the same character to keep details consistent.",
+  "设置": "Set",
+  " 张 · ": " images · ",
+  "会一起用于下一次生成": "Used together for the next generation",
+  "未设置参考图": "No reference image set",
+  "当前角色卡仍可查看": "You can still view this character card",
+  "设置参考图后才能重新生成": "Set a reference image to generate again",
+  "参考图提示词：": "Reference image prompt:",
+  "基本信息": "Basic information",
+  "补全中…": "Filling in…",
+  "Codex 补全": "Fill in with Codex",
+  "补充要求": "Additional instructions",
+  "例如：保留参考图的短发；职业感更强；不要戴饰品。": "For example: Keep the short hair in the reference image; look more professional; no accessories.",
+  "Codex 参考图片和提示词，只补全空白项，按地区生成姓名。": "Codex uses the reference images and prompt to fill only empty fields and names the character for their region.",
+  "重新生成": "Generate again",
+  "生成角色卡": "Generate character card",
+  "角色卡预览": "Character card preview",
+  "点「生成角色卡」开始。": "Click “Generate character card” to start.",
+  "先回第一步设置参考图。": "Return to step one to set a reference image.",
+  "当前角色卡可以查看；设置参考图后才能重新生成。": "You can view this character card; set a reference image to generate again.",
+  "重新生成将替换当前角色卡。点击图片可查看大图。": "Generating again will replace this character card. Click the image to view full size.",
+  "三种版式均使用经典卡面服装。悬停可查看版式示意。": "All three layouts use the classic card outfit. Hover to preview each layout.",
+  "返回角色列表": "Back to character list",
+  "角色卡制作步骤": "Character card steps",
+  "基本信息与生成": "Basic information and generation",
+  "删除角色": "Delete character",
+  "姓名": "Name",
+  "性别": "Gender",
+  "年龄": "Age",
+  "地区": "Region",
+  "身高": "Height",
+  "职业": "Occupation",
+  "爱好": "Hobbies",
+  "性格": "Personality",
+  "例如 宋栖": "e.g. Song Qi",
+  "例如 女": "e.g. Female",
+  "例如 24": "e.g. 24",
+  "例如 成都": "e.g. Chengdu",
+  "例如 168 cm": "e.g. 168 cm",
+  "例如 插画师": "e.g. Illustrator",
+  "例如 摄影、夜跑": "e.g. Photography, night running",
+  "例如 安静、观察力强": "e.g. Quiet, observant",
+  "经典设定表": "Classic character sheet",
+  "灰棚四格": "Gray studio four-panel",
+  "白底六格": "White background six-panel",
+  "4:3 · 档案栏 + 三视图 + 细节": "4:3 · Profile + three views + details",
+  "3:2 · 大特写 + 三视图": "3:2 · Close-up + three views",
+  "16:9 · 三视图 + 三个头部角度": "16:9 · Three views + three head angles",
+  "发型": "Hair",
+  "服装": "Outfit",
+  "鞋履": "Shoes",
+  "姿势": "Pose",
+  "长度、分缝、刘海、发色、质感与造型": "Length, part, bangs, color, texture, and style",
+  "廓形、单品、层次、面料、细节与配色": "Silhouette, pieces, layers, fabric, details, and colors",
+  "鞋型、鞋头、鞋跟、材质、颜色与细节": "Style, toe, heel, material, color, and details",
+  "姿势、机位、构图与情绪": "Pose, camera angle, composition, and mood",
+  "长度": "Length",
+  "刘海": "Bangs",
+  "质感": "Texture",
+  "发色": "Hair color",
+  "造型": "Style",
+  "廓形": "Silhouette",
+  "单品": "Pieces",
+  "层次": "Layers",
+  "面料": "Fabric",
+  "细节": "Details",
+  "配色": "Color scheme",
+  "鞋型": "Shoe style",
+  "鞋头": "Toe",
+  "鞋跟": "Heel",
+  "材质": "Material",
+  "颜色": "Color",
+  "机位": "Camera angle",
+  "构图": "Composition",
+  "情绪": "Mood",
+  "请先上传参考图": "Upload a reference image first",
+  "参考图不存在，请重新上传": "Reference image not found; upload it again",
+  "缺少提示词": "Prompt is required",
+  "提示词不能超过 ": "Prompt cannot exceed ",
+  "缺少素材资料": "Asset details are required",
+  "未知的素材类型": "Unknown asset type",
+  "素材不存在": "Asset not found",
+  "素材图片不存在": "Asset image not found",
+  "图片内容为空": "Image is empty",
+  "参考图 ID 不合法": "Invalid reference image ID",
+  "选中的素材不存在": "Selected asset not found",
+  "选中的素材图片不存在": "Selected asset image not found",
+  "至少需要一张参考图": "At least one reference image is required",
+  "已有一个生成任务在运行": "A generation task is already running",
+  "已有一个素材生成任务在运行": "An asset generation task is already running",
+  "已有一个角色图生成任务在运行": "A character render task is already running",
+  "不支持的 library schemaVersion": "Unsupported library schema version",
+  "library.json 不是有效的 JSON": "library.json is not valid JSON",
+  "只支持 PNG、JPG、WebP 图片": "Only PNG, JPG, or WebP images are supported"
+}
+
+    Object.assign(EN_TEXT, {
+      '缩略图不存在': 'Thumbnail not found',
+      '素材文件不存在': 'Asset file not found',
+      ' 字符': ' characters',
+      '图片不存在': 'Image not found',
+      'Codex 生成超时': 'Codex generation timed out',
+      '找不到 codex 命令，请确认 Codex CLI 已安装并在 PATH 中': 'Codex command not found. Make sure Codex CLI is installed and on PATH.',
+      '无法启动 Codex CLI': 'Could not start Codex CLI',
+      'Codex 生成失败（退出码 ': 'Codex generation failed (exit code ',
+      'Codex 没有返回图片路径': 'Codex did not return an image path',
+      '选中的素材不存在：': 'Selected asset not found: ',
+      '选中的素材图片路径不合法：': 'Selected asset image path is invalid: ',
+      '选中的素材图片不存在：': 'Selected asset image not found: ',
+      'Codex 没有返回结果': 'Codex returned no result',
+      '请先填写角色提示词': 'Enter a character prompt first',
+      '请填写图片路径': 'Enter an image path',
+      '图片路径不合法': 'Invalid image path',
+      '请使用绝对路径或 ~/ 开头的路径': 'Use an absolute path or a path starting with ~/',
+      '找不到这个文件': 'File not found',
+      '这个路径不是文件': 'This path is not a file',
+      '/index.json 不是有效的 JSON': 'index.json is not valid JSON',
+      '图片链接不合法': 'Invalid image URL',
+      '只支持 http/https 图片链接': 'Only http/https image URLs are supported',
+      '下载参考图失败：': 'Could not download reference image: ',
+      '网络错误': 'Network error',
+      '下载参考图失败（HTTP ': 'Could not download reference image (HTTP ',
+      '链接不是支持的 PNG / JPG / WebP 图片': 'The URL is not a supported PNG / JPG / WebP image',
+      '解析结果格式不正确': 'Invalid analysis result format',
+      '解析结果缺少 ': 'Analysis result is missing ',
+      'Codex 没有返回有效的 JSON': 'Codex did not return valid JSON',
+      'Codex 没有返回解析结果': 'Codex returned no analysis result',
+      '缺少图片链接': 'Image URL is required',
+      '参考图不存在': 'Reference image not found',
+      '参考图内容为空': 'Reference image is empty',
+      '已有一个解析任务在运行': 'An analysis task is already running',
+      '缩略图内容为空': 'Thumbnail is empty',
+      '已有一个补全任务在运行': 'A profile fill task is already running',
+      '基本信息补全失败': 'Could not fill in basic information',
+      '已有一个参考图生成任务在运行': 'A reference image generation task is already running',
+      '参考图生成失败': 'Reference image generation failed',
+      '当前配置禁用了本地路径导入': 'Local path import is disabled',
+      '参考图导入失败': 'Reference image import failed',
+      '图片生成失败': 'Image generation failed',
+    })
+
+    const ZH_TEXT = { panel: '角色工坊' }
+    for (const key of Object.keys(EN_TEXT)) ZH_TEXT[key] = key
+
     const COPY = {
-      zh: { panel: '角色工坊' },
-      en: { panel: 'Character Studio' },
+      zh: ZH_TEXT,
+      en: { panel: 'Character Studio', ...EN_TEXT },
+    }
+
+    let localeRuntime = null
+    let translate = (value) => value
+
+    function isEnglishUI() {
+      if (!localeRuntime) return true
+      const active = localeRuntime.getLocale?.().active
+      return typeof active !== 'string' || !active.toLowerCase().startsWith('zh')
+    }
+
+    function uiWord(value) {
+      if (typeof value !== 'string' || !value) return value
+      const translated = translate(value)
+      return translated && translated !== value ? translated : value
+    }
+
+    const DYNAMIC_TRANSLATIONS = [
+      [/^删除「(.*)」？$/, (m) => 'Delete “' + m[1] + '”?'],
+      [/^(经典设定表|灰棚四格|白底六格)，(.+)$/, (m) => uiWord(m[1]) + ', ' + translateText(m[2])],
+      [/^(.+)大图$/, (m) => uiWord(m[1]) + ' full size'],
+      [/^(.+)详情$/, (m) => uiWord(m[1]) + ' details'],
+      [/^查看大图：(.*)$/, (m) => 'View full size: ' + m[1]],
+      [/^查看(.+)$/, (m) => 'View ' + m[1]],
+      [/^移除(.+) · (.+)$/, (m) => 'Remove ' + uiWord(m[1]) + ' · ' + m[2]],
+      [/^打开 (.*)$/, (m) => 'Open ' + m[1]],
+      [/^预览(.*)$/, (m) => 'Preview ' + m[1]],
+      [/^删除角色 (.*)$/, (m) => 'Delete character ' + m[1]],
+      [/^角色卡 · (.*)$/, (m) => 'Character card · ' + m[1]],
+      [/^当前参考：(.*)$/, (m) => 'Current reference: ' + translateText(m[1])],
+      [/^参考图提示词：(.*)$/, (m) => 'Reference image prompt: ' + m[1]],
+      [/^来源：(.*)$/, (m) => 'Source: ' + m[1]],
+      [/^创建于 (.*)$/, (m) => 'Created ' + m[1]],
+      [/^库目录：(.*)$/, (m) => 'Library directory: ' + m[1]],
+      [/^复制路径 (.+)$/, (m) => 'Copy path ' + m[1]],
+      [/^已补全：(.*)$/, (m) => 'Filled in: ' + m[1].split('、').map(uiWord).join(', ')],
+      [/^已添加 (\d+) 张参考图$/, (m) => 'Added ' + m[1] + (Number(m[1]) === 1 ? ' reference image' : ' reference images')],
+      [/^最多 (\d+) 张参考图$/, (m) => 'Up to ' + m[1] + (Number(m[1]) === 1 ? ' reference image' : ' reference images')],
+      [/^(\d+) 张参考图$/, (m) => m[1] + (Number(m[1]) === 1 ? ' reference image' : ' reference images')],
+      [/^(\d+) 张$/, (m) => m[1] + (Number(m[1]) === 1 ? ' image' : ' images')],
+      [/^已选 (\d+)$/, (m) => 'Selected ' + m[1]],
+      [/^生成选中 (\d+) 项$/, (m) => 'Generate selected ' + m[1] + (Number(m[1]) === 1 ? ' asset' : ' assets')],
+      [/^(\d+) 项素材$/, (m) => m[1] + (Number(m[1]) === 1 ? ' asset' : ' assets')],
+      [/^(\d+) 张 · (.*)$/, (m) => m[1] + (Number(m[1]) === 1 ? ' image · ' : ' images · ') + translateText(m[2])],
+      [/^(.+) 岁 · (.*)$/, (m) => m[1] + ' years old · ' + m[2]],
+      [/^(.+) 岁$/, (m) => m[1] + ' years old'],
+      [/^角色参考图 (\d+)$/, (m) => 'Character reference image ' + m[1]],
+      [/^素材参考图 (\d+)$/, (m) => 'Asset reference image ' + m[1]],
+      [/^参考图不能超过 (.*)$/, (m) => 'Reference image must be under ' + m[1]],
+      [/^图片不能超过 (.*)$/, (m) => 'Image must be under ' + m[1]],
+      [/^PNG \/ JPG \/ WebP · 每张 (.*) 内 · 最多 (\d+) 张$/, (m) => 'PNG / JPG / WebP · Each under ' + m[1] + ' · Up to ' + m[2] + ' images'],
+      [/^PNG \/ JPG \/ WebP · (.*) 内$/, (m) => 'PNG / JPG / WebP · ' + m[1] + ' max'],
+      [/^请求失败（HTTP (\d+)）$/, (m) => 'Request failed (HTTP ' + m[1] + ')'],
+      [/^无法读取本地库（HTTP (\d+)）$/, (m) => 'Could not read local library (HTTP ' + m[1] + ')'],
+      [/^本地库保存失败（HTTP (\d+)）$/, (m) => 'Could not save local library (HTTP ' + m[1] + ')'],
+      [/^图片保存失败（HTTP (\d+)）$/, (m) => 'Could not save image (HTTP ' + m[1] + ')'],
+      [/^图片删除失败（HTTP (\d+)）$/, (m) => 'Could not delete image (HTTP ' + m[1] + ')'],
+      [/^无法读取素材库（HTTP (\d+)）$/, (m) => 'Could not read asset library (HTTP ' + m[1] + ')'],
+      [/^生成失败（HTTP (\d+)）$/, (m) => 'Generation failed (HTTP ' + m[1] + ')'],
+      [/^提示词不能超过 (.*) 字符$/, (m) => 'Prompt cannot exceed ' + m[1] + ' characters'],
+      [/^选中的素材不存在：(.*)$/, (m) => 'Selected asset not found: ' + m[1]],
+      [/^选中的素材图片路径不合法：(.*)$/, (m) => 'Selected asset image path is invalid: ' + m[1]],
+      [/^选中的素材图片不存在：(.*)$/, (m) => 'Selected asset image not found: ' + m[1]],
+      [/^下载参考图失败：(.*)$/, (m) => 'Could not download reference image: ' + m[1]],
+      [/^下载参考图失败（HTTP (.*)$/, (m) => 'Could not download reference image (HTTP ' + m[1]],
+      [/^解析结果缺少 (.*)$/, (m) => 'Analysis result is missing ' + m[1]],
+      [/^Codex 生成失败（退出码 (.*)$/, (m) => 'Codex generation failed (exit code ' + m[1]],
+      [/^参考图上传失败：(.*)$/, (m) => 'Reference image upload failed: ' + m[1]],
+      [/^抓取参考图失败：(.*)$/, (m) => 'Could not fetch reference image: ' + m[1]],
+      [/^解析失败：(.*)$/, (m) => 'Analysis failed: ' + m[1]],
+      [/^参考图生成失败：(.*)$/, (m) => 'Reference image generation failed: ' + m[1]],
+      [/^参考图导入失败：(.*)$/, (m) => 'Reference image import failed: ' + m[1]],
+      [/^补全失败：(.*)$/, (m) => 'Could not fill in: ' + m[1]],
+      [/^删除失败：(.*)$/, (m) => 'Delete failed: ' + m[1]],
+      [/^生成失败：(.*)$/, (m) => 'Generation failed: ' + m[1]],
+      [/^(发型|服装|鞋履|姿势)生成失败：(.*)$/, (m) => uiWord(m[1]) + ' generation failed: ' + m[2]],
+      [/^(.+)素材已入库$/, (m) => uiWord(m[1]) + ' asset added to library'],
+      [/^素材库暂无(.+)$/, (m) => 'No ' + uiWord(m[1]) + ' in the asset library.'],
+      [/^选择(.+)$/, (m) => 'Select ' + uiWord(m[1])],
+      [/^参考图已导入[：:](.+)$/, (m) => 'Reference image imported: ' + m[1]],
+      [/^(.+)角色图$/, (m) => uiWord(m[1]) + ' character render'],
+      [/^(.+)角色卡$/, (m) => uiWord(m[1]) + ' character card'],
+      [/^(.+)参考图$/, (m) => uiWord(m[1]) + ' reference image'],
+    ]
+
+    function translateDynamic(value) {
+      for (const [pattern, build] of DYNAMIC_TRANSLATIONS) {
+        const match = pattern.exec(value)
+        if (match) return build(match)
+      }
+      return value
+    }
+
+    function translateText(value) {
+      if (typeof value !== 'string' || !value) return value
+      if (!/[\u4e00-\u9fff]/.test(value)) return value
+      if (!isEnglishUI()) return value
+      const translated = translate(value)
+      if (translated && translated !== value) return translated
+      return translateDynamic(value)
+    }
+
+    function translateChild(child) {
+      if (typeof child === 'string') return translateText(child)
+      if (Array.isArray(child)) return child.map(translateChild)
+      return child
+    }
+
+    function translatePropValue(value, key) {
+      if (typeof value === 'string') return translateText(value)
+      if (key === 'options' && Array.isArray(value)) {
+        return value.map((option) => {
+          if (Array.isArray(option)) return option.map((entry, index) => index === 1 ? translateText(entry) : entry)
+          if (option && typeof option === 'object') return { ...option, label: translateText(option.label) }
+          return option
+        })
+      }
+      return value
+    }
+
+    function translateProps(props) {
+      if (!props || typeof props !== 'object') return props
+      const next = { ...props }
+      for (const key of ['placeholder', 'title', 'aria-label', 'alt', 'label', 'hint', 'description']) {
+        if (key in next) next[key] = translatePropValue(next[key], key)
+      }
+      if (Array.isArray(next.options)) next.options = translatePropValue(next.options, 'options')
+      return next
+    }
+
+    function confirmAction(message) {
+      return window.confirm(translateText(message))
     }
 
     const CSS = String.raw`
@@ -755,7 +1287,7 @@ window.__ModuleLoader__.load({
     function formatTime(value) {
       const date = new Date(value)
       if (Number.isNaN(date.getTime())) return ''
-      return new Intl.DateTimeFormat('zh-CN', {
+      return new Intl.DateTimeFormat(isEnglishUI() ? 'en-US' : 'zh-CN', {
         month: '2-digit',
         day: '2-digit',
         hour: '2-digit',
@@ -1228,7 +1760,7 @@ window.__ModuleLoader__.load({
 
     function assetTypeLabel(type) {
       const item = prompts.ASSET_TYPES.find((entry) => entry.key === type)
-      return item ? item.label : type
+      return item ? translateText(item.label) : type
     }
 
     function AssetDialog({ item, onClose, onDelete }) {
@@ -1604,7 +2136,7 @@ window.__ModuleLoader__.load({
       }
 
       const deleteItem = async (item) => {
-        if (!window.confirm('删除「' + (item.name || '未命名') + '」？')) return
+        if (!confirmAction('删除「' + (item.name || '未命名') + '」？')) return
         try {
           const response = await fetch(API + '/assets/' + item.type + '/' + item.id, {
             method: 'DELETE',
@@ -2274,7 +2806,7 @@ window.__ModuleLoader__.load({
       }
 
       const removeRender = (render) => {
-        if (!window.confirm('删除这张角色图？')) return
+        if (!confirmAction('删除这张角色图？')) return
         onDeleteRender(render)
       }
 
@@ -2916,7 +3448,7 @@ window.__ModuleLoader__.load({
 
       const deleteCharacter = async (character) => {
         if (!character) return
-        if (!window.confirm('删除「' + (character.profile?.name || '未命名角色') + '」？')) return
+        if (!confirmAction('删除「' + (character.profile?.name || '未命名角色') + '」？')) return
         const ids = new Set()
         for (const id of (character.referenceImageIds?.length ? character.referenceImageIds : [character.referenceImageId])) {
           if (id) ids.add(id)
@@ -3633,11 +4165,22 @@ window.__ModuleLoader__.load({
       )
     }
 
+    function LocalizedRoot(props) {
+      const [, force] = useState(0)
+      useEffect(() => {
+        if (!localeRuntime) return undefined
+        return localeRuntime.subscribe(() => force((value) => value + 1))
+      }, [])
+      return h(LabRoot, props)
+    }
+
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, COPY), 'character-lab: locale')
         const t = ctx.locale.bind(NS)
+        localeRuntime = ctx.locale
+        translate = t
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist',
           id: PANEL_ID,
@@ -3650,7 +4193,7 @@ window.__ModuleLoader__.load({
             name: 'main',
             key: PANEL_ID,
             locale: NS,
-          }, LabRoot)
+          }, LocalizedRoot)
         })
       },
     }
