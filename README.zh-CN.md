@@ -40,7 +40,7 @@ SleepyZone Character Studio（角色工坊）是运行在 DeepSeek Harness 侧�
 
 ## 环境要求
 
-- DeepSeek Harness Desktop（开发时使用 `0.2.2-rc.5`，其他 0.2.x 未逐一验证）
+- DeepSeek Harness Desktop `0.3.0-rc.1` 或更新版本
 - 本机安装并登录 Codex CLI，`codex` 在 `PATH` 中
 - 主要在 macOS 开发；Windows / Linux 未验证
 

@@ -1444,16 +1444,16 @@ async function handleAssetRoute(req, res, sub) {
 
 export function apply(ctx, config) {
   configureSettings(config)
-  ctx.inject(['webServer', 'connection'], (webCtx) => {
+  ctx.inject(['webServer'], (webCtx) => {
     const route = {
       kind: 'prefix',
       path: API,
-      handler: async (req, res) => {
+      auth: 'required',
+      handler: async (req, res, peer) => {
         try {
-          const admission = webCtx.connection.admit(req)
-          if ('rejection' in admission) {
-            res.writeHead(admission.rejection)
-            res.end(admission.rejection === 401 ? 'unauthorized' : 'forbidden')
+          if (!peer || peer.principal?.kind !== 'owner') {
+            res.writeHead(403)
+            res.end('forbidden')
             return
           }
           const url = new URL(req.url || '/', 'http://localhost')

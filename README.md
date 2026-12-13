@@ -40,7 +40,7 @@ A 3:4 render composed from a character card, outfit, pose, and scene notes. The 
 
 ## Requirements
 
-- DeepSeek Harness Desktop (developed with `0.2.2-rc.5`; other 0.2.x versions are not individually verified)
+- DeepSeek Harness Desktop 0.3.0-rc.1 or newer
 - Codex CLI installed and logged in, with `codex` on `PATH`
 - Developed mainly on macOS; Windows and Linux are untested
 
