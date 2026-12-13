@@ -24,7 +24,7 @@ export const DEFAULTS = Object.freeze({
   analysisTimeoutMs: 180_000,
   profileTimeoutMs: 120_000,
   maxUploadBytes: 20 * 1024 * 1024,
-  maxPromptChars: 6_000,
+  maxPromptChars: 8_000,
   maxRecentRenders: 8,
   thumbnailMaxSide: 460,
   allowRemoteImageFetch: true,

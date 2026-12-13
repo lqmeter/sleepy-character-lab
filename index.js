@@ -31,6 +31,7 @@ import {
   buildReferenceCodexInstruction,
   buildReferencePrompt,
   buildRenderCodexInstruction,
+  normalizePromptLanguage,
   profileFromTemplate,
 } from './prompts.js'
 import { codexEnvironment, configureSettings, formatBytes, getSettings } from './settings.js'
@@ -733,6 +734,7 @@ async function runJsonCompletion(prompt, schemaName, timeoutMs, referenceFiles =
 }
 
 async function completeProfile(rawProfile, options = {}) {
+  const lang = normalizePromptLanguage(options.lang)
   const current = normalizeProfile(rawProfile)
   const referencePrompt = text(options.referencePrompt, MAX_REFERENCE_PROMPT).trim()
   const ids = Array.isArray(options.referenceImageIds)
@@ -750,7 +752,7 @@ async function completeProfile(rawProfile, options = {}) {
   const forbidden = new Set(existingNames)
   const seed = randomUUID().slice(0, 8)
   let suggestion = await runJsonCompletion(
-    buildProfileCompletePrompt(current, referencePrompt, { seed, existingNames: [...forbidden] }),
+    buildProfileCompletePrompt(current, referencePrompt, { seed, existingNames: [...forbidden], lang }),
     'profile.schema.json',
     getSettings().profileTimeoutMs,
     referenceFiles,
@@ -764,6 +766,7 @@ async function completeProfile(rawProfile, options = {}) {
         seed: retrySeed,
         existingNames: retryNames,
         retryNote: '“' + firstName + '”已经用过，本轮必须换一个不同的名字。',
+        lang,
       }),
       'profile.schema.json',
       getSettings().profileTimeoutMs,
@@ -783,10 +786,10 @@ async function completeProfile(rawProfile, options = {}) {
   return { profile: merged, filled }
 }
 
-async function generateReferenceImage(rawPrompt) {
+async function generateReferenceImage(rawPrompt, lang = 'zh') {
   const brief = text(rawPrompt, MAX_REFERENCE_PROMPT).trim()
   if (!brief) throw httpError(400, '请先填写角色提示词')
-  const image = await generateImageBytes(buildReferenceCodexInstruction(buildReferencePrompt(brief)), null)
+  const image = await generateImageBytes(buildReferenceCodexInstruction(buildReferencePrompt(brief, lang)), null)
   const id = 'img_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8)
   const ext = image.mime === 'image/jpeg' ? '.jpg' : image.mime === 'image/webp' ? '.webp' : '.png'
   await writeAtomic(imageFile(id, ext), image.bytes)
@@ -1116,7 +1119,7 @@ function parseJsonLoose(text) {
   throw httpError(502, 'Codex 没有返回有效的 JSON')
 }
 
-async function analyzeAssetReference(referenceImageIds) {
+async function analyzeAssetReference(referenceImageIds, lang = 'zh') {
   const settings = getSettings()
   const ids = Array.isArray(referenceImageIds) ? referenceImageIds : [referenceImageIds]
   const sources = []
@@ -1143,7 +1146,7 @@ async function analyzeAssetReference(referenceImageIds) {
     ...sources.flatMap((source) => ['-i', source.file]),
     '--output-schema', schemaPath,
     '-o', outFile,
-    '--', buildAssetAnalysisPrompt(),
+    '--', buildAssetAnalysisPrompt(lang),
   ]
   try {
     await runProcess(command, args, {
@@ -1178,7 +1181,7 @@ function resolveInside(root, relative) {
   return isInside(root, target) ? target : null
 }
 
-async function generateAssetEntry(type, referenceImageIds, rawAsset, sourceUrl) {
+async function generateAssetEntry(type, referenceImageIds, rawAsset, sourceUrl, lang = 'zh') {
   const ids = Array.isArray(referenceImageIds) ? referenceImageIds : [referenceImageIds]
   const sources = []
   for (const id of ids) {
@@ -1188,7 +1191,7 @@ async function generateAssetEntry(type, referenceImageIds, rawAsset, sourceUrl) 
   }
   if (!sources.length) throw httpError(400, '至少需要一张参考图')
   const asset = normalizeAssetType(type, rawAsset)
-  const instruction = buildAssetCodexInstruction(type, buildAssetImagePrompt(type, asset))
+  const instruction = buildAssetCodexInstruction(type, buildAssetImagePrompt(type, asset, lang))
   const generationSources = type === 'pose' ? sources.slice(0, 1) : sources
   const image = await generateImageBytes(instruction, generationSources)
   await ensureAssetDirs()
@@ -1302,13 +1305,14 @@ async function handleAssetRoute(req, res, sub) {
     if (analyzing) throw httpError(409, '已有一个解析任务在运行')
     const body = await readJson(req, 16 * 1024)
     const referenceImageIds = readReferenceImageIds(body)
+    const lang = normalizePromptLanguage(body.lang)
     if (!referenceImageIds.length) throw httpError(400, '请先上传参考图')
     for (const id of referenceImageIds) {
       if (!(await existingAssetSource(id))) throw httpError(404, '参考图不存在，请重新上传')
     }
     analyzing = true
     try {
-      const analysis = await analyzeAssetReference(referenceImageIds)
+      const analysis = await analyzeAssetReference(referenceImageIds, lang)
       return sendJson(res, 200, { analysis })
     } catch (error) {
       const status = typeof error?.status === 'number' ? error.status : 502
@@ -1336,9 +1340,10 @@ async function handleAssetRoute(req, res, sub) {
     }
     if (!body.asset || typeof body.asset !== 'object' || Array.isArray(body.asset)) throw httpError(400, '缺少素材资料')
     const sourceUrl = typeof body.sourceUrl === 'string' ? body.sourceUrl : ''
+    const lang = normalizePromptLanguage(body.lang)
     generatingAsset = true
     try {
-      const entry = await generateAssetEntry(type, referenceImageIds, body.asset, sourceUrl)
+      const entry = await generateAssetEntry(type, referenceImageIds, body.asset, sourceUrl, lang)
       return sendJson(res, 200, { entry })
     } catch (error) {
       const status = typeof error?.status === 'number' ? error.status : 502
@@ -1534,6 +1539,7 @@ export function apply(ctx, config) {
                 referencePrompt: body.referencePrompt,
                 referenceImageIds: readReferenceImageIds(body),
                 existingNames,
+                lang: normalizePromptLanguage(body.lang),
               })
               return sendJson(res, 200, result)
             } catch (error) {
@@ -1555,7 +1561,7 @@ export function apply(ctx, config) {
             const body = await readJson(req, 32 * 1024)
             generatingReference = true
             try {
-              const result = await generateReferenceImage(body.prompt)
+              const result = await generateReferenceImage(body.prompt, normalizePromptLanguage(body.lang))
               return sendJson(res, 200, result)
             } catch (error) {
               const status = typeof error?.status === 'number' ? error.status : 502

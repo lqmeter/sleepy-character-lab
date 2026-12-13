@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
     const { useState, useEffect, useRef } = React
 
     const NS = 'characterLab'
-    const CLIENT_VERSION = '2.9.6'
+    const CLIENT_VERSION = '2.9.7'
     const PANEL_ID = 'character-lab'
     const API = '/plugin/sleepy-character-lab/api'
     const MAX_REFERENCE_IMAGES = 6
@@ -463,6 +463,10 @@ window.__ModuleLoader__.load({
       if (!localeRuntime) return true
       const active = localeRuntime.getLocale?.().active
       return typeof active !== 'string' || !active.toLowerCase().startsWith('zh')
+    }
+
+    function promptLanguage() {
+      return isEnglishUI() ? 'en' : 'zh'
     }
 
     function uiWord(value) {
@@ -2033,7 +2037,7 @@ window.__ModuleLoader__.load({
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ referenceImageIds: refIds }),
+            body: JSON.stringify({ referenceImageIds: refIds, lang: promptLanguage() }),
           })
           if (!response.ok) throw new Error(await readApiError(response, '解析失败'))
           const payload = await response.json()
@@ -2083,6 +2087,7 @@ window.__ModuleLoader__.load({
               referenceImageIds: refIds,
               asset: draft,
               sourceUrl: refUrl,
+              lang: promptLanguage(),
             }),
           })
           if (!response.ok) throw new Error(await readApiError(response, '素材生成失败'))
@@ -2745,6 +2750,7 @@ window.__ModuleLoader__.load({
           character: selectedCharacter?.profile || null,
           assets,
           notes: notes.trim(),
+          lang: promptLanguage(),
         })
         setGenerating(true)
         notify('Codex 正在生成角色图…', 8000)
@@ -2755,7 +2761,7 @@ window.__ModuleLoader__.load({
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'content-type': 'application/json', accept: 'image/png, image/jpeg, image/webp, application/json' },
-            body: JSON.stringify({ prompt, referenceImageId: referenceId || '', assetRefs }),
+            body: JSON.stringify({ prompt, referenceImageId: referenceId || '', assetRefs, lang: promptLanguage() }),
             signal: controller.signal,
           })
           if (!response.ok) throw new Error(await readApiError(response, '角色图生成失败'))
@@ -3599,7 +3605,7 @@ window.__ModuleLoader__.load({
             method: 'POST',
             credentials: 'same-origin',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ prompt }),
+            body: JSON.stringify({ prompt, lang: promptLanguage() }),
           })
           if (!response.ok) throw new Error(await readApiError(response, '参考图生成失败'))
           const payload = await response.json()
@@ -3650,6 +3656,7 @@ window.__ModuleLoader__.load({
               profile: selected.profile,
               referencePrompt: selected.referencePrompt || '',
               referenceImageIds: referenceIds,
+              lang: promptLanguage(),
             }),
           })
           if (!response.ok) throw new Error(await readApiError(response, '基本信息补全失败'))
@@ -3676,7 +3683,7 @@ window.__ModuleLoader__.load({
           notify('仅支持生成成年角色')
           return
         }
-        const prompt = prompts.buildCardPrompt(selected.profile, selected.notes, cardTemplate)
+        const prompt = prompts.buildCardPrompt(selected.profile, selected.notes, cardTemplate, promptLanguage())
         setGenerating(true)
         notify('Codex 正在生成角色卡…', 8000)
         try {

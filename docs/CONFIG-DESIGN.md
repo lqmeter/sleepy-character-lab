@@ -209,7 +209,7 @@ export function apply(ctx, config) {
 | `analysisTimeoutMs` | number | `180000` | 素材解析超时 | 是（只读） | P0 |
 | `profileTimeoutMs` | number | `120000` | 资料补全超时 | 是（只读） | P0 |
 | `maxUploadBytes` | number | `20971520`（20 MiB） | 参考图上传上限；客户端/宿主共用 | 是 | P0 |
-| `maxPromptChars` | number | `6000` | 生成提示词上限 | 否 | P0 |
+| `maxPromptChars` | number | `8000` | 生成提示词上限 | 否 | P0 |
 | `maxRecentRenders` | number | `8` | 最近生成展示数 | 是 | P1 |
 | `thumbnailMaxSide` | number | `460` | 素材缩略图边长 | 是 | P1 |
 | `allowRemoteImageFetch` | boolean | `true` | 是否允许 URL 抓图 | 是（隐藏入口） | P0 |

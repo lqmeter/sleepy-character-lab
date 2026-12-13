@@ -13,7 +13,7 @@
         analysisTimeoutMs: 180000
         profileTimeoutMs: 120000
         maxUploadBytes: 20971520
-        maxPromptChars: 6000
+        maxPromptChars: 8000
         maxRecentRenders: 8
         thumbnailMaxSide: 460
         allowRemoteImageFetch: true
