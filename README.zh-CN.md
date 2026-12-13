@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G4F32C69BJ)
+
 SleepyZone Character Studio（角色工坊）是运行在 DeepSeek Harness 侧边栏里的本地优先角色设计工作台。它把角色灵感整理成一套可复用的参考资产：**参考图 → 角色卡 → 素材库 → 角色图**。所有数据都以 JSON + 图片保存在本地，其他项目可以直接读取。
 
 ![参考图到角色卡到素材库到角色图](docs/images/workflow.svg)

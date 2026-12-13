@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/G4F32C69BJ)
+
 SleepyZone Character Studio (角色工坊) is a local-first character design workbench for DeepSeek Harness. It runs in the sidebar and turns a character idea into a reusable reference package: **reference images → character card → asset library → character render**. All data stays on disk as JSON and images, so other tools can read the library directly.
 
 ![Reference images to character card to asset library to character render](docs/images/workflow.svg)
